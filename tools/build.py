@@ -919,8 +919,8 @@ def render(p):
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="/assets/base.css?v={TODAY}">
-<link rel="stylesheet" href="/assets/extra.css?v={TODAY}">
+<link rel="stylesheet" href="/assets/base.css?v={TODAY}b">
+<link rel="stylesheet" href="/assets/extra.css?v={TODAY}b">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%233182f6'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -929,7 +929,7 @@ def render(p):
 {body}
 </main>
 {footer()}
-<script src="/assets/site.js?v={TODAY}" defer></script>
+<script src="/assets/site.js?v={TODAY}b" defer></script>
 </body>
 </html>
 '''

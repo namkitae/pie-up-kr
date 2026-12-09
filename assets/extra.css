@@ -89,3 +89,4 @@
 @media(max-width:480px){.feat{grid-template-columns:1fr}}
 .btn.dk{background:var(--ink)}
 .sec:has(.article){padding-top:56px}
+.sec.alt .step.top{background:var(--ink);color:#fff}
