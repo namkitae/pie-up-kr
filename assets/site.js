@@ -90,6 +90,9 @@
   var list = document.getElementById('bList'), cnt = document.getElementById('bCount');
   var set = function (b) {
     var k = +b.dataset.b, items = [];
+    var V = { 2: 1, 3: 3, 4: 10 };
+    if (k >= 3) items.push(['가치멘토팀 AI 프로그램 12개월 이용', k === 3]);
+    if (V[k]) items.push(['건강검진 할인권 ' + V[k] + '장', true]);
     for (var i = k; i >= 0; i--) B[i].forEach(function (x) { items.push([x, i === k]); });
     list.innerHTML = items.map(function (x) { return '<li' + (x[1] ? ' class="new"' : '') + '>' + x[0] + '</li>'; }).join('');
     cnt.textContent = items.length;
