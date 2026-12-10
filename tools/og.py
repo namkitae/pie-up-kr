@@ -35,6 +35,7 @@ async def run():
         if ALL:
             await pg.set_content(main); await pg.wait_for_timeout(300)
             await pg.screenshot(path=f'{R}/og.jpg', type='jpeg', quality=86)
+            import shutil; shutil.copy(f'{R}/og.jpg', f'{R}/assets/og/site-v4.jpg')
         os.makedirs(f'{R}/assets/og', exist_ok=True)
         made = 0
         for a in ARTICLES:

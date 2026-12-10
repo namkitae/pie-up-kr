@@ -718,7 +718,7 @@ def og_image(p):
     a = p.get('article')
     if a and os.path.exists(os.path.join(ROOT, 'assets', 'og', a['slug'] + '.jpg')):
         return f"{SITE}/assets/og/{a['slug']}.jpg"
-    return SITE + '/og.jpg'
+    return SITE + '/assets/og/site-v4.jpg'  # 새 디자인 대표 썸네일(파일명을 바꿔 카톡 · 페이스북 캐시 우회). og.jpg 도 같은 그림.
 
 
 def jsonld(p):
