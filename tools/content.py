@@ -316,3 +316,18 @@ ARTICLES.insert(2, dict(slug='vs-expensive-course', tag='비교',
 ''',
   faq=[F['course'], F['guarantee'], F['fee']],
   src='파이업 공식 사이트 pie-up.com (2026년 11월 30일~12월 확인), 띄부띄부 공식 사이트(2026년 11월 30일 조회), 릴픽스 공식 사이트(2026년 12월 3일 확인)'))
+
+# ── 2026-12-10 키워드 확장 글 (tools/articles_seo.py) ──
+from articles_seo import FAQ2, ARTICLES2
+F.update(FAQ2)
+ARTICLES += ARTICLES2
+
+GROUPS = [('start', '부업 입문 · 비교', '부업을 처음 알아보는 분을 위한 글'),
+          ('pieup', '파이업', '파이업 비용 · 등급 · 장려금 · 제품'),
+          ('ddbu', '띄부띄부 · 릴픽스', 'AI 원고 · AI 영상 부업'),
+          ('trust', '신뢰 · 검증', '결제 전에 확인할 것')]
+_G = {'what-is-pieup': 'pieup', 'pieup-free-cosmetics': 'pieup', 'pieup-basic-limit': 'pieup', 'pieup-reward-calc': 'pieup',
+      'pieup-set-guide': 'pieup', 'what-is-ddbu': 'ddbu', 'what-is-reelfix': 'ddbu', 'ddbu-vs-reelfix': 'ddbu',
+      'pieup-mlm': 'trust', 'vs-expensive-course': 'trust', 'how-to-choose-mentor': 'trust'}
+for _a in ARTICLES:
+    _a.setdefault('group', _G.get(_a['slug'], 'start'))

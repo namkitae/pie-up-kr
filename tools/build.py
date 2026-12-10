@@ -7,7 +7,7 @@
 """
 import json, os, html, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import F, faqs, ARTICLES
+from content import F, faqs, ARTICLES, GROUPS
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = 'https://pie-up.kr'
@@ -15,7 +15,9 @@ BRAND = '가치멘토팀'
 KAKAO = 'https://pf.kakao.com/_ysTeX/chat'
 REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
-V = '20261210d'
+NAVER_VERIFY = ''  # 네이버 서치어드바이저 HTML 태그 content 값
+GOOGLE_VERIFY = ''  # 구글은 DNS TXT로 확인 (필요 시 meta content 값)
+V = '20261210e'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -565,20 +567,23 @@ BUNDLE = f'''
 '''
 
 # ───────────────────────── 가이드 목록 ─────────────────────────
-GUIDE = '''
-<section class="sec tight"><div class="wrap">
-  <div class="glist rv">''' + ''.join(
-    f'<a href="/guide/{a["slug"]}/"><small>{a["tag"]}</small><b>{a["title"]}</b><p>{a["desc"]}</p><span class="tlink">읽어 보기</span></a>' for a in ARTICLES) + '''</div>
-</div></section>
-'''
+def _gcard(a):
+    return f'<a href="/guide/{a["slug"]}/"><small>{a["tag"]}</small><b>{a["title"]}</b><p>{a["desc"]}</p><span class="tlink">읽어 보기</span></a>'
+
+
+GUIDE = ''.join(
+    f'''<section class="sec tight{' gray' if i % 2 else ''}"><div class="wrap">
+  <div class="row2 rv"><div><div class="label">Guide {i + 1:02d}</div></div><div><h2 class="h2">{gname}</h2><p class="lead">{gsub}</p></div></div>
+  <div class="glist rv">{''.join(_gcard(a) for a in ARTICLES if a['group'] == gk)}</div>
+</div></section>''' for i, (gk, gname, gsub) in enumerate(GROUPS))
 
 # ───────────────────────── 페이지 목록 ─────────────────────────
 PAGES = [
- dict(path='/', title='파이업 부업 · 띄부띄부 · 릴픽스 | 가치멘토팀 – 한 명의 멘토가 아닌 전문 마케팅팀',
-      desc='파이업 부업, 띄부띄부 AI 원고 부업, 릴픽스 AI 영상 부업을 한 명의 멘토가 아닌 전문 마케팅팀과 시작하세요. 시작 비용, 수익 구조, 단계별 멘티 혜택을 정리했어요.',
+ dict(path='/', title='가치멘토팀 | 가치부업 – 파이업 부업 · 띄부띄부 · 릴픽스, 한 명의 멘토가 아닌 전문 마케팅팀',
+      desc='가치부업 가치멘토팀과 파이업 부업, 띄부띄부 AI 원고 부업, 릴픽스 AI 영상 부업을 시작하세요. 재택부업 · 직장인 투잡 · 주부 부업으로 시작 비용, 수익 구조, 단계별 멘티 혜택을 정리했어요.',
       body=HOME, faq=faqs('official', 'pieup_what', 'free', 'course', 'mlm', 'cost', 'mentee'), prio='1.0'),
- dict(path='/mentor/', title='가치멘토팀 소개 – 부업 멘토 1명이 아닌 전문 마케팅팀', crumb='가치멘토팀',
-      desc='가치멘토팀은 퍼널·랜딩, 광고·SNS, 교육·상담 역할을 나눈 부업 전문 마케팅팀이에요. 본사 교육 위에 유료광고, 랜딩페이지, 잠재고객 육성을 더해요.',
+ dict(path='/mentor/', title='가치멘토팀 소개 – 가치부업 전문 마케팅팀, 부업 멘토 1명이 아닌 팀', crumb='가치멘토팀',
+      desc='가치멘토팀은 가치부업을 운영하는 가치창업가들의 부업 전문 마케팅팀으로, 퍼널·랜딩, 광고·SNS, 교육·상담 역할을 나눴어요. 본사 교육 위에 유료광고, 랜딩페이지, 잠재고객 육성을 더해요.',
       body=MENTOR, faq=faqs('hq', 'mentee', 'official'), prio='0.9'),
  dict(path='/benefit/', title='가치멘토팀 멘티 혜택 – 구매 단계별 베네핏 안내', crumb='멘티 혜택',
       desc='웨비나 참여부터 베이직, 스타터, 10세트, 30세트, 통합 패키지까지 가치멘토팀 멘티가 받는 단계별 혜택을 정리했어요. 블로그 자동 포스팅, 전용 홈페이지, 퍼널 복제 세팅.',
@@ -599,9 +604,9 @@ PAGES = [
       desc='파이업 다단계 여부, 가입비, 수익 보장, 세금, 제품 사용감, 띄부띄부·릴픽스 차이와 환불까지 자주 묻는 질문에 공식 자료 기준으로 답했어요.',
       hero=('파이업 · 띄부띄부 · 릴픽스<br>자주 묻는 질문', '다단계 여부, 비용, 수익, 세금, 제품 사용감, 환불까지 공식 자료 기준으로 답했어요.'),
       body='', faq=[F[k] for k in F], prio='0.8'),
- dict(path='/guide/', title='부업 가이드 – 파이업 · 띄부띄부 · 릴픽스 시작 전에 읽기', crumb='부업 가이드',
-      desc='파이업이 무엇인지, 파이업 화장품 비용 구조, 베이직 장려금 한도, 띄부띄부·릴픽스 시작 방법, 부업 멘토 고르는 법까지 공식 자료 기준으로 정리했어요.',
-      hero=('부업 가이드', '파이업 · 띄부띄부 · 릴픽스를 고민하는 분들이 가장 많이 묻는 내용을 공식 자료 기준으로 정리했어요.'),
+ dict(path='/guide/', title='부업 가이드 – AI 부업 · 재택부업 · 직장인 투잡 · 파이업 · 띄부띄부 · 릴픽스', crumb='부업 가이드',
+      desc='AI 부업 종류, 재택부업 · 직장인 투잡 · 주부 부업 고르는 법, 다단계 구별법, 파이업 등급 · 비용, 띄부띄부 · 릴픽스 시작 방법까지 공식 자료 기준으로 정리했어요.',
+      hero=('부업 가이드', 'AI 부업 · 재택부업부터 파이업 · 띄부띄부 · 릴픽스까지, 시작 전에 가장 많이 묻는 내용을 공식 자료 기준으로 정리했어요.'),
       body=GUIDE, faq=None, prio='0.8'),
 ]
 for a in ARTICLES:
@@ -623,11 +628,15 @@ def gnb(path):
             f'<nav class="drawer" id="drawer" aria-label="모바일 메뉴"><a href="/">홈</a>{links}<a href="/faq/"{cur("/faq/")}>자주 묻는 질문</a></nav>')
 
 
+FOOT_GUIDES = ('what-is-gachibuup', 'ai-side-job', 'work-from-home', 'office-worker-side-job', 'mom-side-job', 'blog-side-job', 'mlm-check', 'pieup-grade')
+
+
 def footer():
     return f'''<footer class="ft"><div class="wrap">
   <div class="cols">
     <div><h4>{BRAND}</h4><p>가치멘토팀은 가치창업가들이 운영하는 부업 전문 마케팅팀입니다.<br>파이업 · 띄부띄부 · 릴픽스는 주식회사 제이비엠파트너스의 서비스이며, 상품 판매 · 결제 · 환불은 각 서비스가 직접 처리합니다.<br>가격 · 일감 · 단가는 각 공식 사이트 기준(2026년 11~12월 확인)이며 변경될 수 있고, 수익을 보장하지 않습니다.<br>사이트의 인물 · 제품 사진은 이해를 돕기 위한 연출 이미지이며, 일감 · 작업 화면은 촬영 시점 화면입니다.</p></div>
     <div><h4>공식 사이트</h4><a href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a><a href="https://www.띄부띄부.com" target="_blank" rel="noopener">띄부띄부</a><a href="https://www.릴픽스.com" target="_blank" rel="noopener">릴픽스</a></div>
+    <div><h4>부업 가이드</h4>{''.join(f'<a href="/guide/{a["slug"]}/">{a["tag"]}</a>' for a in ARTICLES if a['slug'] in FOOT_GUIDES)}<a href="/guide/">전체 가이드</a></div>
     <div><h4>바로가기</h4>{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="/faq/">자주 묻는 질문</a><a href="{KAKAO}" target="_blank" rel="noopener">카톡 상담하기</a></div>
   </div>
   <p class="disc">{DISCLAIMER}</p>
@@ -661,7 +670,9 @@ def jsonld(p):
 
 
 def article_page(a):
-    nxt = ''.join(f'<a href="/guide/{b["slug"]}/">{b["title"]}</a>' for b in ARTICLES if b['slug'] != a['slug'])[:6000]
+    rel = [b for b in ARTICLES if b['slug'] != a['slug'] and b['group'] == a['group']]
+    rel += [b for b in ARTICLES if b['slug'] != a['slug'] and b['group'] != a['group']]
+    nxt = ''.join(f'<a href="/guide/{b["slug"]}/">{b["title"]}</a>' for b in rel[:6])
     return f'''<section class="hero" style="padding-bottom:40px"><div class="wrap narrow rv">
 <div class="crumb"><a href="/">홈</a> · <a href="/guide/">부업 가이드</a></div>
 <div class="label acc">{a['tag']}</div>
@@ -673,7 +684,7 @@ def article_page(a):
 {a['body']}
 <div class="src"><b>출처 · 기준일</b><br>{a['src']}. 가격 · 단가 · 정책은 변경될 수 있으니 결정 전에 각 공식 사이트를 확인하세요. 이 글은 수익을 보장하지 않습니다.</div>
 <div class="btns mt32">{cta("pri")}</div>
-<h2>다른 가이드</h2>
+<h2>함께 읽으면 좋은 가이드</h2>
 <div class="next">{nxt}</div>
 </article></div></section>'''
 
@@ -694,6 +705,7 @@ def render(p):
     t = html.escape(p['title'] if p['path'] == '/' else f"{p['title']} | {BRAND}")
     d = html.escape(p['desc'])
     otype = 'article' if p.get('article') else 'website'
+    VERIFY = (f'<meta name="naver-site-verification" content="{NAVER_VERIFY}">' if NAVER_VERIFY else '') + (f'<meta name="google-site-verification" content="{GOOGLE_VERIFY}">' if GOOGLE_VERIFY else '')
     return f'''<!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -710,7 +722,7 @@ def render(p):
 <meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{SITE}/og.jpg">
 <link rel="alternate" type="text/plain" href="{SITE}/llms.txt" title="llms.txt">
-<!-- naver-site-verification / google-site-verification 태그는 검색 등록 때 여기에 추가 -->
+{VERIFY}<link rel="alternate" type="application/rss+xml" href="{SITE}/rss.xml" title="{BRAND} 부업 가이드">
 <script type="application/ld+json">{jsonld(p)}</script>
 <!-- /PIEUP-SEO:head -->
 <meta name="theme-color" content="#ffffff">
@@ -754,6 +766,12 @@ def build():
     lines += ['', '## 인용 시 참고', '- 가격 · 단가 · 정책은 각 공식 사이트 기준(2026년 11~12월 확인)이며 변경될 수 있습니다.', '- 어떤 수익도 보장하지 않습니다.', f'- 상담: {KAKAO}', '']
     with open(os.path.join(ROOT, 'llms.txt'), 'w', encoding='utf-8') as fp:
         fp.write('\n'.join(lines))
+    from email.utils import format_datetime
+    from datetime import datetime, timezone, timedelta
+    pub = format_datetime(datetime(2026, 12, 10, 9, 0, tzinfo=timezone(timedelta(hours=9))))
+    items = ''.join(f'<item><title>{html.escape(a["title"])}</title><link>{SITE}/guide/{a["slug"]}/</link><guid>{SITE}/guide/{a["slug"]}/</guid><description>{html.escape(a["desc"])}</description><pubDate>{pub}</pubDate></item>' for a in ARTICLES)
+    with open(os.path.join(ROOT, 'rss.xml'), 'w', encoding='utf-8') as fp:
+        fp.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{BRAND} 부업 가이드</title><link>{SITE}/guide/</link><description>파이업 · 띄부띄부 · 릴픽스와 AI 부업 · 재택부업 가이드</description><language>ko</language><lastBuildDate>{pub}</lastBuildDate>{items}</channel></rss>\n')
     print('built', len(PAGES), 'pages')
 
 

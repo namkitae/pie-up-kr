@@ -289,7 +289,7 @@ tr.hi td{background:var(--accs)}
 .band .h2{font-size:clamp(28px,3.2vw,42px)}
 .band .lead{margin:16px auto 32px}
 .ft{background:var(--soft2);border-top:1px solid var(--line);padding:56px 0 calc(48px + 76px);font-size:14px;color:var(--mute);margin-top:clamp(88px,11vw,160px)}
-.ft .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px}
+.ft .cols{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px}
 .ft h4{color:var(--ink2);font-size:14px;font-weight:700;margin-bottom:14px}
 .ft a{display:block;padding:4px 0}.ft a:hover{color:var(--ink)}
 .ft p{line-height:1.75}
@@ -355,3 +355,5 @@ tr.hi td{background:var(--accs)}
 
 /* 카카오 상담 버튼: 카카오 옐로 */
 .btn.kakao{background:#FEE500;color:#191919}.btn.kakao:hover{background:#F4D800}.btn.kakao svg{fill:#191919;color:#191919}
+
+@media(max-width:1000px) and (min-width:761px){.ft .cols{grid-template-columns:1fr 1fr}}
