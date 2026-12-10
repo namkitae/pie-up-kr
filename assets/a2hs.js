@@ -186,7 +186,7 @@
     function ready(){ if (done) return; done = true; clearTimeout(t); if (dim) pcReady(); else { showBand(); if (band) { var g = band.querySelector('.a2hs-go'); if (g) g.textContent = '지금 설치'; } } }
     w.addEventListener('beforeinstallprompt', function(){ setTimeout(ready, 0); }, { once: true });
     var t = setTimeout(function(){ if (done) return; done = true; if (!dim) return;
-      sheet('<p>이 브라우저에서는 아직 자동 설치가 준비되지 않았어요. 아래 둘 중 하나로 설치해 주세요.</p><ol><li>주소창 오른쪽의 <span class="a2hs-k">앱 설치 ⊕</span> 아이콘을 누르고 <span class="a2hs-k">설치</span>를 누르세요.</li><li>또는 오른쪽 위 <span class="a2hs-k">메뉴 ⋮</span> → <span class="a2hs-k">전송, 저장, 공유</span> → <span class="a2hs-k">페이지를 앱으로 설치</span>를 누르세요.</li></ol><div class="a2hs-row"><button type="button" class="a2hs-g a2hs-file">바로가기 파일 받기</button><button type="button" class="a2hs-p" data-a2hs-close>확인</button></div>');
+      sheet('<p>이미 설치돼 있으면 주소창 오른쪽 <span class="a2hs-k">앱에서 열기</span>를 누르면 돼요.</p><p>아직 설치 전이라면 아래 둘 중 하나로 설치해 주세요.</p><ol><li>주소창 오른쪽의 <span class="a2hs-k">앱 설치 ⊕</span> 아이콘을 누르고 <span class="a2hs-k">설치</span>를 누르세요.</li><li>또는 오른쪽 위 <span class="a2hs-k">메뉴 ⋮</span> → <span class="a2hs-k">전송, 저장, 공유</span> → <span class="a2hs-k">페이지를 앱으로 설치</span>를 누르세요.</li></ol><div class="a2hs-row"><button type="button" class="a2hs-g a2hs-file">바로가기 파일 받기</button><button type="button" class="a2hs-p" data-a2hs-close>확인</button></div>');
       dim.querySelector('.a2hs-file').addEventListener('click', function(){ closeSheet(); pcShortcut(); });
     }, 30000);
   }
