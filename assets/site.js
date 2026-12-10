@@ -47,7 +47,7 @@
     pop.hidden = true; res.hidden = !hit.length; none.hidden = !!hit.length;
     var re = new RegExp('(' + words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
     document.getElementById('ssug').innerHTML = hit.slice(0, 4).map(function (a) { return '<li><a href="/guide/' + a.s + '/">' + esc(a.t).replace(re, '<mark>$1</mark>') + '</a></li>'; }).join('');
-    document.getElementById('scards').innerHTML = hit.slice(0, 6).map(function (a) { return '<a href="/guide/' + a.s + '/"><small>' + esc(a.g) + '</small><b>' + esc(a.t) + '</b></a>'; }).join('');
+    document.getElementById('scards').innerHTML = hit.slice(0, 6).map(function (a) { return '<a href="/guide/' + a.s + '/"><span class="gimg"><img src="/assets/photo/' + a.i + '.webp" alt="" loading="lazy"></span><small>' + esc(a.g) + '</small><b>' + esc(a.t) + '</b></a>'; }).join('');
   };
   if (sr) {
     document.querySelectorAll('.sbtn').forEach(function (b) { b.addEventListener('click', openS); });

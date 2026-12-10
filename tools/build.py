@@ -17,7 +17,7 @@ REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
 NAVER_VERIFY = '4964edc75914bca8c649562c11ec01dbb58bbfb2'  # 네이버 서치어드바이저 HTML 태그 content 값
 GOOGLE_VERIFY = ''  # 구글은 DNS TXT로 확인 (필요 시 meta content 값)
-V = '20261210p'
+V = '20261210q'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -98,6 +98,26 @@ REFER = '''
 </div>
 <p class="note">소개 수수료는 본사 기준에 따른 실적 1건당 최대 금액이에요. 소개받은 분이 환불하면 소개 수수료는 미지급되거나 환수돼요. 실제 지급액과 시점은 상담에서 최신 기준으로 안내하며, 수익을 보장하지 않습니다.</p>'''
 
+# 가이드 카드 표지 사진 (사이트 연출 사진 9장, 같은 분류 안에서는 겹치지 않게)
+GPHOTO = {
+    'what-is-gachibuup': 'team-plan', 'ai-side-job': 'home-laptop', 'work-from-home': 'hero-d', 'office-worker-side-job': 'worker-phone',
+    'mom-side-job': 'call-sofa', 'blog-side-job': 'writing-sofa', 'small-capital-startup': 'senior-tablet',
+    'what-is-pieup': 'worker-phone', 'pieup-free-cosmetics': 'call-sofa', 'pieup-basic-limit': 'senior-tablet', 'pieup-reward-calc': 'home-laptop',
+    'pieup-set-guide': 'skincare', 'pieup-grade': 'team-plan',
+    'what-is-ddbu': 'writing-sofa', 'what-is-reelfix': 'video-cafe', 'ddbu-vs-reelfix': 'home-laptop', 'shortform-side-job': 'worker-phone',
+    'pieup-mlm': 'senior-tablet', 'mlm-check': 'call-sofa', 'vs-expensive-course': 'home-laptop', 'how-to-choose-mentor': 'team-plan',
+}
+
+
+def gimg(slug):
+    return f'<span class="gimg"><img src="/assets/photo/{GPHOTO.get(slug, "team-plan")}.webp" alt="" loading="lazy"></span>'
+
+
+def _gcard(a):
+    return f'<a href="/guide/{a["slug"]}/">{gimg(a["slug"])}<small>{a["tag"]}</small><b>{a["title"]}</b><p>{a["desc"]}</p><span class="tlink">읽어 보기</span></a>'
+
+
+
 # ───────────────────────── 홈 ─────────────────────────
 HOME = f'''
 <section class="cine" aria-label="가치멘토팀 대문">
@@ -168,7 +188,7 @@ HOME = f'''
 <section class="sec gray"><div class="wrap">
   <div class="rv" style="display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap"><div><div class="label">Guide</div><h2 class="h2">시작 전에 읽어 보세요</h2></div><a class="tlink" href="/guide/">부업 가이드 전체 보기</a></div>
   <div class="glist rv">''' + ''.join(
-    f'<a href="/guide/{a["slug"]}/"><small>{a["tag"]}</small><b>{a["title"]}</b><p>{a["desc"]}</p><span class="tlink">읽어 보기</span></a>' for a in ARTICLES[:3]) + '''</div>
+    _gcard(a) for a in ARTICLES[:3]) + '''</div>
 </div></section>
 '''
 
@@ -300,7 +320,7 @@ BENEFIT = f'''
   <div class="tiers rv">
     <div><div class="lv"><small>웨비나</small><b>참여자 전원</b><span>무료 설명회</span></div><ul><li>인스타그램 카드뉴스 자동 발행기 (웨비나 마지막에 제공)</li></ul></div>
     <div><div class="lv"><small>베이직</small><b>1세트</b><span>365,000원</span></div><ul><li>블로그 자동 포스팅 프로그램</li></ul></div>
-    <div><div class="lv"><small>스타터</small><b>누적 3세트</b><span>1,095,000원</span></div><ul><li>스타터 등급용 내 홈페이지 <a href="https://leadgeny.kr/i/FEC" target="_blank" rel="noopener">예시 보기 ↗</a></li><li>건강검진 할인권 1장</li></ul></div>
+    <div><div class="lv"><small>스타터</small><b>누적 3세트</b><span>1,095,000원</span></div><ul><li>스타터 등급용 내 홈페이지 <a href="https://shop.pie-up.kr/" target="_blank" rel="noopener">예시 보기 ↗</a></li><li>건강검진 할인권 1장</li></ul></div>
     <div><div class="lv"><small>아마추어</small><b>10세트</b><span>상담 안내</span></div><ul><li>내 멘토 소개용 홈페이지 <a href="https://leadgeny.kr/i/FK7" target="_blank" rel="noopener">예시 보기 ↗</a></li><li>쇼츠 영상 생성 프로그램</li><li>가치멘토팀 AI 프로그램 12개월 이용</li><li>건강검진 할인권 3장</li></ul></div>
     <div class="top"><div class="lv"><small>라이징</small><b>30세트</b><span>1,095만 원</span></div><ul><li>마케팅 퍼널 복제 세팅: 지금 받고 있는 카톡 메시지 · 랜딩페이지 전체를 내 것으로 (가치멘토팀 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템 (가치멘토팀 기준 산정 가치 1,000만 원) + 1년 발송 비용 지원</li><li>가치멘토팀 AI 프로그램 12개월 이용</li><li>건강검진 할인권 10장</li><li class="prev">광고 집행비는 본인 부담</li></ul></div>
     <div><div class="lv"><small>통합 패키지</small><b>띄부띄부 + 릴픽스</b><span>549만 원 (본사 공식가)</span></div><ul><li>띄부띄부 · 릴픽스 전용 홈페이지</li><li>전문 마케팅팀의 사업 확장 지원</li><li>가치멘토팀 AI 프로그램 평생 이용</li><li>건강검진 할인권 10장</li></ul></div>
@@ -311,9 +331,9 @@ BENEFIT = f'''
 <section class="sec"><div class="wrap">
   <div class="split">
     <div class="rv"><div class="label">My page</div><h2 class="h2">실제로 운영 중인 페이지를<br>내 것으로 받아요</h2><p class="lead mt24">제품 안내 페이지와 부업 모집 페이지를 내 이름 · 내 가입 링크 · 내 상담 채널로 바꿔 드려요. 제공 범위는 구매 단계에 따라 달라요.</p>
-      <div class="btns mt32"><a class="btn line" href="https://leadgeny.kr/lpo.php?seq=4d7a6b794e6a6735" target="_blank" rel="noopener">제품 안내 예시 ↗</a><a class="btn line" href="https://leadgeny.kr/lpo.php?seq=4d7a6b794e6a6b78" target="_blank" rel="noopener">부업 모집 예시 ↗</a></div></div>
+      <div class="btns mt32"><a class="btn line" href="https://shop.pie-up.kr/" target="_blank" rel="noopener">제품 안내 예시 ↗</a><a class="btn line" href="https://leadgeny.kr/lpo.php?seq=4d7a6b794e6a6b78" target="_blank" rel="noopener">부업 모집 예시 ↗</a></div></div>
     <div class="panel gray pb rv" style="margin-top:0;align-items:center">
-      <div class="screen" style="width:min(46%,240px)"><img src="/assets/m/lp1.webp" alt="제품 안내 페이지 화면 예시" loading="lazy"></div>
+      <div class="screen" style="width:min(46%,240px)"><img src="/assets/m/shop.webp" alt="제품 안내 페이지 화면 예시" loading="lazy"></div>
       <div class="screen" style="width:min(46%,240px)"><img src="/assets/m/lp2.webp" alt="부업 모집 페이지 화면 예시" loading="lazy"></div>
     </div>
   </div>
@@ -566,10 +586,6 @@ BUNDLE = f'''
 '''
 
 # ───────────────────────── 가이드 목록 ─────────────────────────
-def _gcard(a):
-    return f'<a href="/guide/{a["slug"]}/"><small>{a["tag"]}</small><b>{a["title"]}</b><p>{a["desc"]}</p><span class="tlink">읽어 보기</span></a>'
-
-
 GUIDE = ''.join(
     f'''<section class="sec tight{' gray' if i % 2 else ''}" id="g-{gk}"><div class="wrap">
   <div class="row2 rv"><div><div class="label">Guide {i + 1:02d}</div></div><div><h2 class="h2">{gname}</h2><p class="lead">{gsub}</p></div></div>
@@ -663,7 +679,7 @@ FOOT_GUIDES = ('what-is-gachibuup', 'ai-side-job', 'work-from-home', 'office-wor
 
 
 def footer():
-    idx = json.dumps([{'t': a['title'], 's': a['slug'], 'g': a['tag'], 'd': a['desc']} for a in ARTICLES], ensure_ascii=False).replace('</', '<\\/')
+    idx = json.dumps([{'t': a['title'], 's': a['slug'], 'g': a['tag'], 'd': a['desc'], 'i': GPHOTO.get(a['slug'], 'team-plan')} for a in ARTICLES], ensure_ascii=False).replace('</', '<\\/')
     col = lambda h, body: f'<div class="fc"><button class="fh" type="button" aria-expanded="false">{h}</button><div class="fl">{body}</div></div>'
     return f'''<footer class="ft"><div class="wrap">
   <div class="cols">
@@ -680,6 +696,13 @@ def footer():
 </div></footer>
 <div class="fixcta">{cta("pri")}</div>
 <script type="application/json" id="gidx">{idx}</script>'''
+
+
+def og_image(p):
+    a = p.get('article')
+    if a and os.path.exists(os.path.join(ROOT, 'assets', 'og', a['slug'] + '.jpg')):
+        return f"{SITE}/assets/og/{a['slug']}.jpg"
+    return SITE + '/og.jpg'
 
 
 def jsonld(p):
@@ -700,7 +723,7 @@ def jsonld(p):
         g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + h} for i, (n, h) in enumerate(items)]})
     if p.get('article'):
         g.append({'@type': 'Article', 'headline': p['title'], 'description': p['desc'], 'datePublished': TODAY, 'dateModified': TODAY,
-                  'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}, 'mainEntityOfPage': url, 'image': SITE + '/og.jpg', 'inLanguage': 'ko-KR'})
+                  'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}, 'mainEntityOfPage': url, 'image': og_image(p), 'inLanguage': 'ko-KR'})
     if p.get('faq'):
         g.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in p['faq']]})
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False)
@@ -756,8 +779,8 @@ def render(p):
 <meta name="author" content="{BRAND}">
 <meta property="og:type" content="{otype}"><meta property="og:site_name" content="{BRAND}"><meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="{t}"><meta property="og:description" content="{d}">
-<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{SITE}/og.jpg">
+<meta property="og:url" content="{url}"><meta property="og:image" content="{og_image(p)}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{t}"><meta name="twitter:description" content="{d}"><meta name="twitter:image" content="{og_image(p)}">
 <link rel="alternate" type="text/plain" href="{SITE}/llms.txt" title="llms.txt">
 {VERIFY}<link rel="alternate" type="application/rss+xml" href="{SITE}/rss.xml" title="{BRAND} 부업 가이드">
 <script type="application/ld+json">{jsonld(p)}</script>
