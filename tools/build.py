@@ -180,6 +180,7 @@ HOME = f'''
       <div class="calc-meta"><span id="cInc">베이직 1세트 · 제품 + AI 프로그램 2종</span></div>
       <div class="calc-meta"><span>총 <b id="cTotal">365,000원</b></span><span>하루 약 <b id="cDay">1,000원</b></span></div>
       <p class="note">12개월 무이자 할부 가정 단순 계산이에요. 카드사별 조건이 다르고 유이자 시 수수료가 추가돼요.</p>
+      <p class="lead" style="margin-top:14px">베이직 장려금(1인 누적 35만 원 한도)과 기여 장려금, 소개 적립으로 실제 부담이 거의 없는 구조예요. </p>
       <div class="btns mt32">{cta("ink")}<a class="btn line" href="/benefit/">단계별 혜택 보기</a></div>
     </div>
     <div class="rv">{photo("call-sofa", "소파에 앉아 웃으며 통화하는 여성")}</div>
