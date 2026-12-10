@@ -175,6 +175,22 @@
     sheet('<p>바로가기 파일(<b>' + safeName() + (isMac ? '.webloc' : '.url') + '</b>)을 내려받았어요.</p><ol><li>브라우저의 <span class="a2hs-k">다운로드</span> 폴더를 여세요.</li><li>파일을 <b>바탕화면으로 옮기세요</b>. 더블클릭하면 바로 열려요.</li></ol>' + okBtn);
   }
 
+  /* PC 크롬·엣지: 브라우저가 설치를 허락할 때까지 기다렸다가 버튼 한 번으로 설치 */
+  function pcReady(){
+    var s = sheet('<p>설치 준비가 끝났어요. 아래 버튼을 누르면 바탕화면에 <b>' + safeName() + '</b> 아이콘이 생겨요.</p><div class="a2hs-row"><button type="button" class="a2hs-p a2hs-big">바탕화면에 설치</button></div>');
+    s.querySelector('.a2hs-big').addEventListener('click', function(){ closeSheet(); install(); });
+  }
+  function pcWait(){
+    var s = sheet('<p>설치를 준비하고 있어요. 잠시만 기다려 주세요…</p><p style="font-size:13px;color:#888">처음 방문하면 브라우저가 설치를 허락하기까지 최대 30초쯤 걸릴 수 있어요. 그동안 페이지를 둘러보셔도 돼요.</p><div class="a2hs-row"><button type="button" class="a2hs-g" data-a2hs-close>닫기</button></div>');
+    var done = false;
+    function ready(){ if (done) return; done = true; clearTimeout(t); if (dim) pcReady(); else { showBand(); if (band) { var g = band.querySelector('.a2hs-go'); if (g) g.textContent = '지금 설치'; } } }
+    w.addEventListener('beforeinstallprompt', function(){ setTimeout(ready, 0); }, { once: true });
+    var t = setTimeout(function(){ if (done) return; done = true; if (!dim) return;
+      sheet('<p>이 브라우저에서는 아직 자동 설치가 준비되지 않았어요. 아래 둘 중 하나로 설치해 주세요.</p><ol><li>주소창 오른쪽의 <span class="a2hs-k">앱 설치 ⊕</span> 아이콘을 누르고 <span class="a2hs-k">설치</span>를 누르세요.</li><li>또는 오른쪽 위 <span class="a2hs-k">메뉴 ⋮</span> → <span class="a2hs-k">전송, 저장, 공유</span> → <span class="a2hs-k">페이지를 앱으로 설치</span>를 누르세요.</li></ol><div class="a2hs-row"><button type="button" class="a2hs-g a2hs-file">바로가기 파일 받기</button><button type="button" class="a2hs-p" data-a2hs-close>확인</button></div>');
+      dim.querySelector('.a2hs-file').addEventListener('click', function(){ closeSheet(); pcShortcut(); });
+    }, 30000);
+  }
+
   /* 설치 버튼 */
   function waitPrompt(ms){ return new Promise(function(res){ if (deferred) return res(deferred); var t = setTimeout(function(){ res(null); }, ms);
     w.addEventListener('beforeinstallprompt', function(){ clearTimeout(t); res(deferred); }, { once: true }); }); }
@@ -200,8 +216,10 @@
     // 6. 그 밖의 안드로이드
     if (isAndroid) { waitPrompt(1500).then(function(ev){ if (ev) return install();
       sheet('<ol><li>오른쪽 위 <span class="a2hs-k">메뉴 ⋮</span>를 누르세요.</li><li><span class="a2hs-k">홈 화면에 추가</span> 또는 <span class="a2hs-k">앱 설치</span>를 누르세요.</li><li><span class="a2hs-k">추가</span>를 누르면 끝!</li></ol>' + okBtn); }); return; }
-    // 7. PC: 잠깐 기다려도 설치 창이 없으면 바로가기 파일
-    waitPrompt(1200).then(function(ev){ if (ev) return install(); pcShortcut(); });
+    // 7. PC 크롬·엣지: 설치 창이 준비되면 버튼 한 번으로 바탕화면 설치
+    if ('BeforeInstallPromptEvent' in w || 'onbeforeinstallprompt' in w) { pcWait(); return; }
+    // 8. 그 밖의 PC 브라우저(파이어폭스·사파리 등): 바로가기 파일
+    pcShortcut();
   }
   w.A2HS = { install: install, show: showBand };
 
