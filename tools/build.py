@@ -612,7 +612,7 @@ GUIDE = GUIDE_NEW + ''.join(
 PAGES = [
  dict(path='/', title='가치멘토팀 | 가치부업 – 파이업 부업 · 띄부띄부 · 릴픽스, 한 명의 멘토가 아닌 전문 마케팅팀',
       desc='가치부업 가치멘토팀과 파이업 부업, 띄부띄부 AI 원고 부업, 릴픽스 AI 영상 부업을 시작하세요. 재택부업 · 직장인 투잡 · 주부 부업으로 시작 비용, 수익 구조, 단계별 멘티 혜택을 정리했어요.',
-      body=HOME, faq=faqs('official', 'pieup_what', 'free', 'course', 'mlm', 'cost', 'mentee'), prio='1.0'),
+      body=HOME, faq=faqs('official', 'pieup_what', 'free', 'basic_only', 'course', 'mlm', 'cost', 'mentee'), prio='1.0'),
  dict(path='/mentor/', title='가치멘토팀 소개 – 가치부업 전문 마케팅팀, 부업 멘토 1명이 아닌 팀', crumb='가치멘토팀',
       desc='가치멘토팀은 가치부업을 운영하는 가치창업가들의 부업 전문 마케팅팀으로, 퍼널·랜딩, 광고·SNS, 교육·상담 역할을 나눴어요. 본사 교육 위에 유료광고, 랜딩페이지, 잠재고객 육성을 더해요.',
       body=MENTOR, faq=faqs('hq', 'mentee', 'official'), prio='0.9'),
@@ -621,7 +621,7 @@ PAGES = [
       body=BENEFIT, faq=faqs('mentee', 'fee', 'guarantee'), prio='0.9'),
  dict(path='/pieup/', title='파이업 부업 총정리 – 크리에이터 세트 · 수익 구조 · 등급', crumb='파이업',
       desc='파이업 크리에이터 세트 8종(365,000원), 4가지 수익 구조, 공헌장려금 계산법, 11단계 등급, 정산과 환불까지 공식 사이트 기준으로 정리했어요. 2026년 12월 기준.',
-      body=PIEUP, faq=faqs('pieup_what', 'free', 'limit', 'mlm', 'fee', 'basic', 'tax', 'skin', 'pieup_refund'), prio='0.9'),
+      body=PIEUP, faq=faqs('pieup_what', 'free', 'basic_only', 'limit', 'mlm', 'fee', 'basic', 'tax', 'skin', 'pieup_refund'), prio='0.9'),
  dict(path='/ddbu/', title='띄부띄부 부업 – AI 원고 일감 · 단가 · 패키지 가격', crumb='띄부띄부',
       desc='띄부띄부 AI 원고 부업의 실제 일감 화면, AI 원고 도구, 건당 단가(4,000~35,000원), 패키지 가격(99만~449만 원), 환불 조건을 정리했어요. 2026년 11월 기준.',
       body=DDBU, faq=faqs('ddbu_what', 'phone', 'mpocket', 'ddbu_refund', 'guarantee'), prio='0.9'),
