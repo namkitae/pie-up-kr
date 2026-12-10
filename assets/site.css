@@ -143,7 +143,7 @@ button{font:inherit;color:inherit}
 .label.acc{color:var(--acc)}
 .display{font-size:clamp(48px,8vw,112px);font-weight:900;letter-spacing:-.03em;line-height:.95;text-transform:uppercase}
 .h1{font-size:clamp(36px,3.4vw,56px);font-weight:900;line-height:1.2;letter-spacing:-.02em}
-.h2{font-size:clamp(24px,2.1vw,32px);font-weight:500;line-height:1.5;letter-spacing:-.01em}
+.h2{font-size:clamp(26px,2.3vw,40px);font-weight:700;line-height:1.4;letter-spacing:-.02em}
 .h3{font-size:clamp(20px,1.5vw,24px);font-weight:500;line-height:1.5}
 .lead{font-size:16px;line-height:1.75;color:var(--ink);max-width:44rem}
 .center .lead{margin-left:auto;margin-right:auto}
@@ -413,32 +413,35 @@ tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--ink);padding-left:16px}
 .js .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}*{scroll-behavior:auto!important}}
 
-/* ── 홈 대문: 풀블리드 영상 + 아래 흰 바탕 헤드라인 (나이키 캠페인 히어로 A형) ── */
+/* ── 홈 대문: 첫 화면을 채우는 풀블리드 영상 + 하단 중앙 오버레이 (나이키 캠페인 히어로 B형) ── */
 .cine{background:#fff;padding-bottom:clamp(48px,5vw,80px)}
-.cine-media{position:relative;aspect-ratio:16/8;max-height:calc(100vh - 140px);min-height:360px;width:100%;overflow:hidden;background:#111}
-.cine-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1s ease}
+.cine-media{position:relative;height:calc(100vh - 140px);height:calc(100svh - 140px);min-height:520px;max-height:62vw;width:100%;overflow:hidden;background:#111;display:flex;align-items:flex-end;isolation:isolate}
+.cine-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1s ease}
 .cine-v.ready{opacity:1}
 .cine-v.m{display:none}
-.cine-in{text-align:center;padding-top:40px;padding-bottom:8px}
-.cine-eye{font-size:16px;font-weight:500;margin-bottom:8px}
-.cine-h{font-size:clamp(40px,4.2vw,64px);font-weight:900;line-height:1.15;letter-spacing:-.025em}
-.cine-s{font-size:16px;line-height:1.75;max-width:34rem;margin:16px auto 0}
-.cine .btns{margin-top:24px;justify-content:center}
-.cine-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:48px}
+.cine-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(17,17,17,.72) 0,rgba(17,17,17,.38) 34%,rgba(17,17,17,0) 62%)}
+.cine-in{width:100%;color:#fff;text-align:center;padding-top:40px;padding-bottom:clamp(40px,5vw,72px)}
+.cine-eye{font-size:16px;font-weight:500;margin-bottom:8px;color:rgba(255,255,255,.92)}
+.cine-h{font-size:clamp(44px,5.2vw,88px);font-weight:900;line-height:1.08;letter-spacing:-.03em;text-shadow:0 16px 38px rgba(0,0,0,.3)}
+.cine-s{font-size:17px;line-height:1.7;max-width:34rem;margin:18px auto 0;color:rgba(255,255,255,.9);text-shadow:0 2px 18px rgba(0,0,0,.42)}
+.cine .btns{margin-top:28px;justify-content:center}
+.cine .btn.line{background:#fff;color:var(--ink);box-shadow:none}.cine .btn.line:hover{background:#e5e5e5}
+.cine-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .cine-items a{display:flex;flex-direction:column;gap:2px;padding:20px 24px;background:var(--soft);transition:background .2s}
 .cine-items a:hover{background:#e5e5e5}
 .cine-items small{font-size:14px;color:var(--sub);font-weight:500}
 .cine-items b{font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px}
 .cine-items b::after{content:"";width:8px;height:8px;border-top:1.6px solid var(--ink);border-right:1.6px solid var(--ink);transform:rotate(45deg)}
 @media(max-width:700px){
-  .cine-media{aspect-ratio:1;max-height:none;min-height:0}
-  .cine{padding-bottom:40px}
+  .cine-media{height:auto;aspect-ratio:4/5;min-height:0;max-height:calc(100svh - 120px)}
   .cine-v.d{display:none}.cine-v.m{display:block}
-  .cine-in{text-align:left;padding-top:28px}
-  .cine-h{font-size:40px;line-height:1.2}
-  .cine-s{margin-left:0}
-  .cine .btns{justify-content:flex-start}
-  .cine-items{grid-template-columns:1fr;gap:0;margin-top:32px;border-top:1px solid var(--ink)}
+  .cine-shade{background:linear-gradient(0deg,rgba(17,17,17,.78) 0,rgba(17,17,17,.45) 40%,rgba(17,17,17,0) 70%)}
+  .cine-in{text-align:left;padding-bottom:28px}
+  .cine-h{font-size:40px;line-height:1.18}
+  .cine-s{margin-left:0;font-size:15px}
+  .cine .btns{justify-content:flex-start;margin-top:20px}
+  .cine{padding-bottom:40px}
+  .cine-items{grid-template-columns:1fr;gap:0;margin-top:8px}
   .cine-items a{flex-direction:row;justify-content:space-between;align-items:center;background:none;padding:16px 0;border-bottom:1px solid var(--line)}
   .cine-items b{order:-1;font-size:18px}
 }

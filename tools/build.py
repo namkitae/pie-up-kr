@@ -17,7 +17,7 @@ REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
 NAVER_VERIFY = '4964edc75914bca8c649562c11ec01dbb58bbfb2'  # 네이버 서치어드바이저 HTML 태그 content 값
 GOOGLE_VERIFY = ''  # 구글은 DNS TXT로 확인 (필요 시 meta content 값)
-V = '20261210n'
+V = '20261210p'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -101,13 +101,13 @@ REFER = '''
 # ───────────────────────── 홈 ─────────────────────────
 HOME = f'''
 <section class="cine" aria-label="가치멘토팀 대문">
-  <div class="cine-media">{hero_video()}</div>
+  <div class="cine-media">{hero_video()}<div class="cine-shade" aria-hidden="true"></div>
   <div class="wrap cine-in">
     <p class="cine-eye">Better Together · 가치멘토팀</p>
     <h1 class="cine-h">부업, 이제<br>혼자 하지 마세요</h1>
     <p class="cine-s">한 명의 멘토가 아닌 전문 마케팅팀이 광고부터 홈페이지, 고객 응대까지 함께 실행해요.</p>
     <div class="btns">{cta("pri lg")}<a class="btn line lg" href="/mentor/">가치멘토팀 소개</a></div>
-  </div>
+  </div></div>
   <nav class="cine-items wrap" aria-label="시작할 수 있는 부업">
     <a href="/pieup/"><small>01 · 제품 크리에이터</small><b>파이업</b></a>
     <a href="/ddbu/"><small>02 · AI 원고</small><b>띄부띄부</b></a>
