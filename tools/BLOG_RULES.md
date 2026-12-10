@@ -57,5 +57,17 @@ pie-up.kr /guide/ 에 하루 1편씩 올리는 글의 기준이다. 예약 작�
 - 스타터 = 크리에이터 세트 1세트로 크리에이터가 된 뒤 **스타터 세트(1,095,000원, 실적 3.3세트, 크리에이터 전용 재구매 패키지)를 추가 구매** → 합계 1,460,000원 · 4.3세트. "처음부터 3세트로 스타터 시작", "스타터 3세트 1,095,000원"이라고 쓰지 않는다. (2026-12-10 사용자 정정 + 공식몰 확인)
 - 베이직 등급 장려금은 1인 누적 최대 35만 원 '한도'다. "35만 원을 받는다", "구매비용 회수"처럼 쓰지 않는다.
 
-## 표지 사진(photo) 고르는 기준
-call-sofa(통화 · 상담 · 대화) · hero-d(집 · 저녁 · 혼자 생각) · home-laptop(재택 · 노트북 작업) · senior-tablet(40~60대 · 태블릿) · skincare(화장품 · 제품) · team-plan(팀 · 계획 · 마케팅) · video-cafe(영상 · 숏폼) · worker-phone(직장인 · 스마트폰) · writing-sofa(글쓰기 · 블로그). 직전 글과 같은 사진은 피한다.
+## 표지 사진(photo) — 글마다 새로 만든다 (2026-12-11 사용자 지시)
+"매일 새로운 글 쓸 때 이미지도 매번 새롭게 만들어서 적용"
+
+1. 글 내용(대상 · 상황 · 아이템)에 맞는 장면을 영어 프롬프트로 쓴다. 기본 틀:
+   `Photorealistic editorial blog cover photo: {누가, 어디서, 무엇을 하는 장면}, natural light, calm and warm mood, shallow depth of field, no readable text, no logos, no watermark`
+   - 사람은 글의 대상에 맞는 한국인(예: 30대 육아맘, 40대 직장인, 50~60대). 실존 인물 · 연예인 · 실제 브랜드 로고 · 화면 속 읽히는 글자 금지.
+   - 화장품이 나오면 상표 없는 흰 병 정도로. 효능을 연상시키는 전후 비교 · 피부 클로즈업 금지.
+   - 직전 2~3개 글의 사진과 장면 · 구도가 겹치지 않게.
+2. Higgsfield 커넥터 `generate_image` 로 만든다: `params = {model: "auto", aspect_ratio: "4:3", use_unlim: false, prompt: …}` (1장 약 0.75 크레딧). `jobs_wait` 로 완료를 기다려 `result_url` 을 받는다.
+3. 저장: `curl -sf -o /tmp/cover.png "{result_url}"` → Pillow 로 가로 1200px 로 줄여 `assets/photo/{slug}.webp` (WEBP quality 80) 저장. 결과를 Read 로 한 번 열어 이상한 손 · 글자 · 로고가 없는지 보고, 문제가 있으면 프롬프트를 고쳐 1번만 다시 만든다.
+4. 글의 `photo` 필드 = `'{slug}'`.
+5. 이미지 생성이 끝내 안 되면(크레딧 부족 · 오류 · 다운로드 차단) 아래 기존 사진 중 하나로 대신하고 보고에 적는다:
+   call-sofa(통화 · 상담 · 대화) · hero-d(집 · 저녁 · 혼자 생각) · home-laptop(재택 · 노트북 작업) · senior-tablet(40~60대 · 태블릿) · skincare(화장품 · 제품) · team-plan(팀 · 계획 · 마케팅) · video-cafe(영상 · 숏폼) · worker-phone(직장인 · 스마트폰) · writing-sofa(글쓰기 · 블로그). 직전 글과 같은 사진은 피한다.
+6. 썸네일 `assets/og/{slug}.jpg` 는 og.py 가 이 사진으로 만든다(이미 있으면 지우고 다시 실행).

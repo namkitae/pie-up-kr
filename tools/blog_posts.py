@@ -9,13 +9,13 @@
 - date   : 'YYYY-MM-DD' 발행일(한국 시간)
 - group  : 'start' | 'pieup' | 'ddbu' | 'trust'
 - tag    : 짧은 분류명(카드 위 주황 글씨)
-- photo  : 표지 사진 이름(assets/photo/ 안의 파일, 확장자 제외)
-           call-sofa · hero-d · home-laptop · senior-tablet · skincare · team-plan · video-cafe · worker-phone · writing-sofa
+- photo  : 표지 사진 이름(assets/photo/ 안의 파일, 확장자 제외). 글마다 새로 만든 사진을 assets/photo/{slug}.webp 로 저장하고 slug 를 적는다(BLOG_RULES.md '표지 사진').
+           만들기 실패 시 기존 사진: call-sofa · hero-d · home-laptop · senior-tablet · skincare · team-plan · video-cafe · worker-phone · writing-sofa
 - title, desc, answer(결론 먼저, <b> 가능), body(HTML: h2 · p · ul · ol · table), faq [(질문, 답)], src(출처 · 기준일)
 """
 
 BLOG = [
- dict(slug='funnel-marketing-side-job', date='2026-12-10', group='start', tag='마케팅 기초', photo='team-plan',
+ dict(slug='funnel-marketing-side-job', date='2026-12-10', group='start', tag='마케팅 기초', photo='funnel-marketing-side-job',
   keywords=['부업 마케팅', '퍼널 마케팅', '재택부업 홍보', '부업 멘토', '가치멘토팀', '온라인 부업'],
   title='부업 마케팅, 퍼널이 뭘까? 혼자 하는 부업과 팀이 돕는 부업의 차이',
   desc='부업 마케팅에서 말하는 퍼널이 무엇인지, 광고 · 랜딩페이지 · 상담 · 육성 메시지가 어떻게 이어지는지, 재택부업을 혼자 할 때와 마케팅팀과 할 때 무엇이 다른지 쉽게 정리했어요.',
