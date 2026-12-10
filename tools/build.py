@@ -17,7 +17,7 @@ REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
 NAVER_VERIFY = '4964edc75914bca8c649562c11ec01dbb58bbfb2'  # 네이버 서치어드바이저 HTML 태그 content 값
 GOOGLE_VERIFY = ''  # 구글은 DNS TXT로 확인 (필요 시 meta content 값)
-V = '20261211d'
+V = '20261211e'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -804,13 +804,13 @@ def render(p):
 <script type="application/ld+json">{jsonld(p)}</script>
 <!-- /PIEUP-SEO:head -->
 <meta name="theme-color" content="#ffffff">
-<link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icon/pieup-180.png"><meta name="apple-mobile-web-app-title" content="파이업">
+<link rel="manifest" href="/manifest.webmanifest?v=2"><link rel="apple-touch-icon" href="/assets/icon/pieup-180.png?v=2"><meta name="apple-mobile-web-app-title" content="파이업">
 <script>addEventListener('beforeinstallprompt',function(e){{e.preventDefault();window.__a2hsDeferred=e}})</script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={V}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%23111111'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%23ec4c8a'/%3E%3C/svg%3E">
 </head>
 <body class="{'home' if p['path'] == '/' else ''}">
 {gnb(p['path'])}
@@ -819,7 +819,7 @@ def render(p):
 </main>
 {footer()}
 <script src="/assets/site.js?v={V}" defer></script>
-<script>window.A2HS_CONF={{name:"파이업",short:"파이업",color:"#111111",t1:"파이업",icon:"https://pie-up.kr/assets/icon/pieup-180.png",sw:"/sw.js"}}</script>
+<script>window.A2HS_CONF={{name:"파이업",short:"파이업",color:"#ec4c8a",t1:"파이업",icon:"https://pie-up.kr/assets/icon/pieup-180.png?v=2",sw:"/sw.js"}}</script>
 <script src="/assets/a2hs.js?v={V}" defer></script>
 </body>
 </html>
