@@ -104,10 +104,9 @@
   function closedRecently(){ try { var t = +localStorage.getItem(KEY); return t && (Date.now() - t < 864e5); } catch (e) { return false; } }
   var band = null;
   function findBox(){
+    /* 숨은 모바일 메뉴(드로어) 같은 곳에 들어가지 않도록 지정한 상자만 사용 */
     var ids = ['lpWrap', 'lr'];
     for (var i = 0; i < ids.length; i++) { var e = d.getElementById(ids[i]); if (e && isScrollBox(e)) return e; }
-    var all = d.body.children;
-    for (var j = 0; j < all.length; j++) if (isScrollBox(all[j])) return all[j];
     return null;
   }
   function isScrollBox(e){
@@ -211,6 +210,9 @@
     var t = e.target && e.target.closest && e.target.closest('[data-install],[data-a2hs]');
     if (!t) return; e.preventDefault(); e.stopPropagation(); install();
   }, true);
+
+  /* 서비스워커 등록 (설치 창이 바로 뜨도록) */
+  if (C.sw && 'serviceWorker' in navigator) { try { navigator.serviceWorker.register(C.sw, { scope: '/' }).catch(function(){}); } catch (e) {} }
 
   function init(){
     var st = d.createElement('style'); st.id = 'a2hs-style'; st.textContent = css; d.head.appendChild(st);

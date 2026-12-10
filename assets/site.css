@@ -73,7 +73,7 @@ button{font:inherit;color:inherit}
   .burger{display:flex}
   .tools{gap:4px}
   .tools .btn.kakao{display:none}
-  .notice{font-size:13px;padding:8px var(--pad)}
+  .notice{display:none}
 }
 
 /* 모바일 드로어 */
