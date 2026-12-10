@@ -41,7 +41,7 @@
     if (t2) {
       x.font = '800 ' + Math.round(size * 0.27) + 'px ' + f; x.fillText(t1, size / 2, size * 0.38);
       x.font = '700 ' + Math.round(size * 0.19) + 'px ' + f; x.fillText(t2, size / 2, size * 0.66);
-    } else { x.font = '800 ' + Math.round(size * 0.34) + 'px ' + f; x.fillText(t1, size / 2, size * 0.53); }
+    } else { x.font = '800 ' + Math.round(size * Math.min(0.34, 0.8 / Math.max(1, t1.length))) + 'px ' + f; x.fillText(t1, size / 2, size * 0.53); }
     return cv.toDataURL('image/png');
   }
   var pageIcon = C.icon || (function(){ var l = d.querySelector('link[rel="apple-touch-icon"]') || d.querySelector('link[rel="icon"]'); return l ? l.href : ''; })();
