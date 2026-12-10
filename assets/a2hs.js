@@ -67,7 +67,7 @@
   if (!meta('theme-color')) addHead('meta', { name: 'theme-color', content: color });
 
   /* 설치 창 이벤트 저장 */
-  var deferred = null;
+  var deferred = w.__a2hsDeferred || null; /* 페이지 머리에서 먼저 받아 둔 설치 창 */
   w.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); deferred = e; w.__a2hsDeferred = e; });
   w.addEventListener('appinstalled', function(){ deferred = null; hideBand(); toast(isMobile ? '앱이 설치됐어요' : '바탕화면 바로가기가 만들어졌어요'); });
 

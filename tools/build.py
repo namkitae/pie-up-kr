@@ -17,7 +17,7 @@ REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
 NAVER_VERIFY = '4964edc75914bca8c649562c11ec01dbb58bbfb2'  # 네이버 서치어드바이저 HTML 태그 content 값
 GOOGLE_VERIFY = ''  # 구글은 DNS TXT로 확인 (필요 시 meta content 값)
-V = '20261211c'
+V = '20261211d'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -804,6 +804,7 @@ def render(p):
 <!-- /PIEUP-SEO:head -->
 <meta name="theme-color" content="#ffffff">
 <link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/assets/icon/pieup-180.png"><meta name="apple-mobile-web-app-title" content="파이업">
+<script>addEventListener('beforeinstallprompt',function(e){{e.preventDefault();window.__a2hsDeferred=e}})</script>
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
