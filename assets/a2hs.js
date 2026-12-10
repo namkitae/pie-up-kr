@@ -232,9 +232,12 @@
   /* 서비스워커 등록 (설치 창이 바로 뜨도록) */
   if (C.sw && 'serviceWorker' in navigator) { try { navigator.serviceWorker.register(C.sw, { scope: '/' }).catch(function(){}); } catch (e) {} }
 
+  /* 이미 설치된 기기면 띠를 숨김 */
+  function checkInstalled(){ try { if (navigator.getInstalledRelatedApps) navigator.getInstalledRelatedApps().then(function(a){ if (a && a.length) { standalone = true; hideBand(); } }, function(){}); } catch (e) {} }
+
   function init(){
     var st = d.createElement('style'); st.id = 'a2hs-style'; st.textContent = css; d.head.appendChild(st);
-    showBand();
+    showBand(); checkInstalled();
     if (hadFlag && !standalone) {
       var s = sheet('<p>아래 버튼을 누르면 ' + (isMobile ? '홈 화면' : '바탕화면') + '에 바로가기가 추가돼요.</p><div class="a2hs-row"><button type="button" class="a2hs-p a2hs-big">설치</button></div>');
       s.querySelector('.a2hs-big').addEventListener('click', function(){ closeSheet(); install(); });
