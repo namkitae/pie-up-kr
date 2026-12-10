@@ -109,12 +109,22 @@ GPHOTO = {
 }
 
 
+def photo_of(slug):
+    if slug in GPHOTO:
+        return GPHOTO[slug]
+    for a in ARTICLES:
+        if a['slug'] == slug and a.get('photo') and os.path.exists(os.path.join(ROOT, 'assets', 'photo', a['photo'] + '.webp')):
+            return a['photo']
+    return 'team-plan'
+
+
 def gimg(slug):
-    return f'<span class="gimg"><img src="/assets/photo/{GPHOTO.get(slug, "team-plan")}.webp" alt="" loading="lazy"></span>'
+    return f'<span class="gimg"><img src="/assets/photo/{photo_of(slug)}.webp" alt="" loading="lazy"></span>'
 
 
 def _gcard(a):
-    return f'<a href="/guide/{a["slug"]}/">{gimg(a["slug"])}<small>{a["tag"]}</small><b>{a["title"]}</b><p>{a["desc"]}</p><span class="tlink">읽어 보기</span></a>'
+    dt = f'<em class="gdate">{a["date"].replace("-", ".")}</em>' if a.get('date') else ''
+    return f'<a href="/guide/{a["slug"]}/">{gimg(a["slug"])}<small>{a["tag"]}{dt}</small><b>{a["title"]}</b><p>{a["desc"]}</p><span class="tlink">읽어 보기</span></a>'
 
 
 
@@ -586,7 +596,13 @@ BUNDLE = f'''
 '''
 
 # ───────────────────────── 가이드 목록 ─────────────────────────
-GUIDE = ''.join(
+_BLOG = sorted([a for a in ARTICLES if a.get('blog')], key=lambda a: a['date'], reverse=True)
+GUIDE_NEW = (f'''<section class="sec tight" id="g-new"><div class="wrap">
+  <div class="row2 rv"><div><div class="label acc">New</div></div><div><h2 class="h2">새로 올라온 이야기</h2><p class="lead">매일 한 편씩 새 부업 이야기를 올려요.</p></div></div>
+  <div class="glist rv">{''.join(_gcard(a) for a in _BLOG[:6])}</div>
+</div></section>''') if _BLOG else ''
+
+GUIDE = GUIDE_NEW + ''.join(
     f'''<section class="sec tight{' gray' if i % 2 else ''}" id="g-{gk}"><div class="wrap">
   <div class="row2 rv"><div><div class="label">Guide {i + 1:02d}</div></div><div><h2 class="h2">{gname}</h2><p class="lead">{gsub}</p></div></div>
   <div class="glist rv">{''.join(_gcard(a) for a in ARTICLES if a['group'] == gk)}</div>
@@ -679,7 +695,7 @@ FOOT_GUIDES = ('what-is-gachibuup', 'ai-side-job', 'work-from-home', 'office-wor
 
 
 def footer():
-    idx = json.dumps([{'t': a['title'], 's': a['slug'], 'g': a['tag'], 'd': a['desc'], 'i': GPHOTO.get(a['slug'], 'team-plan')} for a in ARTICLES], ensure_ascii=False).replace('</', '<\\/')
+    idx = json.dumps([{'t': a['title'], 's': a['slug'], 'g': a['tag'], 'd': a['desc'], 'i': photo_of(a['slug'])} for a in ARTICLES], ensure_ascii=False).replace('</', '<\\/')
     col = lambda h, body: f'<div class="fc"><button class="fh" type="button" aria-expanded="false">{h}</button><div class="fl">{body}</div></div>'
     return f'''<footer class="ft"><div class="wrap">
   <div class="cols">
@@ -722,7 +738,7 @@ def jsonld(p):
         items.append((p.get('crumb', p['title']), p['path']))
         g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + h} for i, (n, h) in enumerate(items)]})
     if p.get('article'):
-        g.append({'@type': 'Article', 'headline': p['title'], 'description': p['desc'], 'datePublished': TODAY, 'dateModified': TODAY,
+        g.append({'@type': 'Article', 'headline': p['title'], 'description': p['desc'], 'datePublished': p['article'].get('date', TODAY), 'dateModified': p['article'].get('date', TODAY),
                   'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}, 'mainEntityOfPage': url, 'image': og_image(p), 'inLanguage': 'ko-KR'})
     if p.get('faq'):
         g.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in p['faq']]})
@@ -739,7 +755,7 @@ def article_page(a):
 <h1 class="h1" style="font-size:clamp(32px,4vw,52px)">{a['title']}</h1>
 </div></section>
 <section class="sec tight"><div class="wrap"><article class="article">
-<div class="meta">{BRAND} · {TODAY.replace('-', '.')} 작성 · 공식 자료 기준</div>
+<div class="meta">{BRAND} · {a.get('date', TODAY).replace('-', '.')} 작성 · 공식 자료 기준</div>
 <div class="answer">{a['answer']}</div>
 {a['body']}
 <div class="src"><b>출처 · 기준일</b><br>{a['src']}. 가격 · 단가 · 정책은 변경될 수 있으니 결정 전에 각 공식 사이트를 확인하세요. 이 글은 수익을 보장하지 않습니다.</div>
@@ -773,7 +789,7 @@ def render(p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- PIEUP-SEO:head -->
 <title>{t}</title>
-<meta name="description" content="{d}">
+<meta name="description" content="{d}">{('<meta name="keywords" content="' + html.escape(', '.join(p['article']['keywords'])) + '">') if (p.get('article') or {}).get('keywords') else ''}
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="{BRAND}">
@@ -814,7 +830,7 @@ def build():
               hero=('페이지를 찾을 수 없어요', '주소가 바뀌었거나 삭제된 페이지예요. 위 메뉴에서 찾아보세요.'), body='', faq=None)
     with open(os.path.join(ROOT, '404.html'), 'w', encoding='utf-8') as fp:
         fp.write(render(nf).replace('index,follow,max-image-preview:large', 'noindex').replace(f'<link rel="canonical" href="{SITE}/404.html">\n', ''))
-    urls = ''.join(f'<url><loc>{SITE}{p["path"]}</loc><lastmod>{TODAY}</lastmod><priority>{p["prio"]}</priority></url>' for p in PAGES)
+    urls = ''.join(f'<url><loc>{SITE}{p["path"]}</loc><lastmod>{(p.get('article') or {}).get('date', TODAY)}</lastmod><priority>{p["prio"]}</priority></url>' for p in PAGES)
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as fp:
         fp.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     lines = [f'# {BRAND} (pie-up.kr)', '',
@@ -828,8 +844,12 @@ def build():
         fp.write('\n'.join(lines))
     from email.utils import format_datetime
     from datetime import datetime, timezone, timedelta
-    pub = format_datetime(datetime(2026, 12, 10, 9, 0, tzinfo=timezone(timedelta(hours=9))))
-    items = ''.join(f'<item><title>{html.escape(a["title"])}</title><link>{SITE}/guide/{a["slug"]}/</link><guid>{SITE}/guide/{a["slug"]}/</guid><description>{html.escape(a["desc"])}</description><pubDate>{pub}</pubDate></item>' for a in ARTICLES)
+    def _pub(a):
+        y, m, d = map(int, a.get('date', '2026-12-10').split('-'))
+        return format_datetime(datetime(y, m, d, 9, 0, tzinfo=timezone(timedelta(hours=9))))
+    feed = sorted(ARTICLES, key=lambda a: (a.get('date', '2026-12-10'), bool(a.get('blog'))), reverse=True)
+    pub = _pub(feed[0])
+    items = ''.join(f'<item><title>{html.escape(a["title"])}</title><link>{SITE}/guide/{a["slug"]}/</link><guid>{SITE}/guide/{a["slug"]}/</guid><description>{html.escape(a["desc"])}</description><pubDate>{_pub(a)}</pubDate></item>' for a in feed)
     with open(os.path.join(ROOT, 'rss.xml'), 'w', encoding='utf-8') as fp:
         fp.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>{BRAND} 부업 가이드</title><link>{SITE}/guide/</link><description>파이업 · 띄부띄부 · 릴픽스와 AI 부업 · 재택부업 가이드</description><language>ko</language><lastBuildDate>{pub}</lastBuildDate>{items}</channel></rss>\n')
     print('built', len(PAGES), 'pages')

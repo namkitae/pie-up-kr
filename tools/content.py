@@ -322,6 +322,12 @@ from articles_seo import FAQ2, ARTICLES2
 F.update(FAQ2)
 ARTICLES += ARTICLES2
 
+# ── 2026-12-11~ 매일 올리는 블로그형 가이드 (tools/blog_posts.py) ──
+from blog_posts import BLOG
+for _b in BLOG:
+    _b['blog'] = True
+ARTICLES += BLOG
+
 GROUPS = [('start', '부업 입문 · 비교', '부업을 처음 알아보는 분을 위한 글'),
           ('pieup', '파이업', '파이업 비용 · 등급 · 장려금 · 제품'),
           ('ddbu', '띄부띄부 · 릴픽스', 'AI 원고 · AI 영상 부업'),
