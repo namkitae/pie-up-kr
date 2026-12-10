@@ -2,16 +2,66 @@
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 상단 메뉴: 스크롤 시 구분선, 모바일 메뉴 열고 닫기
-  var gnb = document.querySelector('.gnb');
-  var onScroll = function () { if (gnb) gnb.classList.toggle('scrolled', scrollY > 8); };
-  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  // 상단 메뉴: 모바일은 아래로 스크롤하면 숨고 위로 올리면 다시 보임 (데스크톱은 항상 고정)
+  var gnb = document.querySelector('.gnb'), body = document.body, lastY = scrollY;
+  var onScroll = function () {
+    var y = scrollY;
+    if (gnb) {
+      var hide = innerWidth <= 960 && y > 160 && y > lastY && !body.classList.contains('nav-open');
+      if (Math.abs(y - lastY) > 4 || y < 160) gnb.classList.toggle('up', hide);
+    }
+    lastY = y;
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+
+  // 메가메뉴 (데스크톱)
+  var menu = document.querySelector('.menu'), mega = document.getElementById('mega'), mt;
+  var setMega = function (open) { clearTimeout(mt); if (open) body.classList.add('mega-open'); else mt = setTimeout(function () { body.classList.remove('mega-open'); }, 120); };
+  if (menu && mega) {
+    [menu, mega].forEach(function (el) { el.addEventListener('mouseenter', function () { if (innerWidth > 960) setMega(true); }); el.addEventListener('mouseleave', function () { setMega(false); }); });
+    menu.addEventListener('focusin', function () { if (innerWidth > 960) setMega(true); });
+    mega.addEventListener('focusout', function (e) { if (!mega.contains(e.relatedTarget) && !menu.contains(e.relatedTarget)) setMega(false); });
+  }
+
+  // 모바일 드로어
   var burger = document.querySelector('.burger');
-  var setNav = function (open) { document.body.classList.toggle('nav-open', open); if (burger) burger.setAttribute('aria-expanded', open); };
-  if (burger) burger.addEventListener('click', function () { setNav(!document.body.classList.contains('nav-open')); });
+  var setNav = function (open) { body.classList.toggle('nav-open', open); if (burger) burger.setAttribute('aria-expanded', open); if (open) { var x = document.querySelector('.dr-x'); if (x) x.focus(); } };
+  if (burger) burger.addEventListener('click', function () { setNav(!body.classList.contains('nav-open')); });
+  var drx = document.querySelector('.dr-x'); if (drx) drx.addEventListener('click', function () { setNav(false); if (burger) burger.focus(); });
+  var scrim = document.querySelector('.scrim'); if (scrim) scrim.addEventListener('click', function () { setNav(false); body.classList.remove('mega-open'); });
   document.querySelectorAll('.drawer a').forEach(function (a) { a.addEventListener('click', function () { setNav(false); }); });
-  addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
-  addEventListener('resize', function () { if (innerWidth > 1020) setNav(false); });
+  addEventListener('resize', function () { if (innerWidth > 960) setNav(false); });
+
+  // 부업 가이드 검색 (인기 검색어 → 실시간 추천 + 글 카드 미리보기)
+  var sr = document.getElementById('search'), sq = document.getElementById('sq');
+  var idxEl = document.getElementById('gidx'), IDX = [];
+  try { IDX = JSON.parse(idxEl ? idxEl.textContent : '[]'); } catch (e) {}
+  var esc = function (t) { return t.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var openS = function () { if (!sr) return; sr.hidden = false; body.style.overflow = 'hidden'; setTimeout(function () { sq.focus(); }, 30); };
+  var closeS = function () { if (!sr || sr.hidden) return; sr.hidden = true; body.style.overflow = ''; var b = document.querySelector('.sbtn'); if (b) b.focus(); };
+  var runS = function () {
+    var q = sq.value.trim().toLowerCase(), pop = sr.querySelector('.s-pop'), res = sr.querySelector('.s-res'), none = sr.querySelector('.s-none');
+    if (!q) { pop.hidden = false; res.hidden = true; none.hidden = true; return; }
+    var words = q.split(/\s+/);
+    var hit = IDX.filter(function (a) { var t = (a.t + ' ' + a.g + ' ' + a.d).toLowerCase(); return words.every(function (w) { return t.indexOf(w) > -1; }); });
+    pop.hidden = true; res.hidden = !hit.length; none.hidden = !!hit.length;
+    var re = new RegExp('(' + words.map(function (w) { return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }).join('|') + ')', 'gi');
+    document.getElementById('ssug').innerHTML = hit.slice(0, 4).map(function (a) { return '<li><a href="/guide/' + a.s + '/">' + esc(a.t).replace(re, '<mark>$1</mark>') + '</a></li>'; }).join('');
+    document.getElementById('scards').innerHTML = hit.slice(0, 6).map(function (a) { return '<a href="/guide/' + a.s + '/"><small>' + esc(a.g) + '</small><b>' + esc(a.t) + '</b></a>'; }).join('');
+  };
+  if (sr) {
+    document.querySelectorAll('.sbtn').forEach(function (b) { b.addEventListener('click', openS); });
+    sr.querySelector('.s-x').addEventListener('click', closeS);
+    sr.addEventListener('click', function (e) { if (e.target === sr) closeS(); });
+    sq.addEventListener('input', runS);
+    sr.querySelectorAll('.chips button').forEach(function (c) { c.addEventListener('click', function () { sq.value = c.textContent; runS(); sq.focus(); }); });
+  }
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') { setNav(false); closeS(); body.classList.remove('mega-open'); } });
+
+  // 푸터: 모바일 아코디언
+  document.querySelectorAll('.fc .fh').forEach(function (h) {
+    h.addEventListener('click', function () { if (innerWidth > 760) return; var c = h.parentNode, o = !c.classList.contains('open'); c.classList.toggle('open', o); h.setAttribute('aria-expanded', o); });
+  });
 
   // 스크롤 등장
   var io = new IntersectionObserver(function (es) {

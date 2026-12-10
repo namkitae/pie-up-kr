@@ -17,7 +17,7 @@ REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
 NAVER_VERIFY = '4964edc75914bca8c649562c11ec01dbb58bbfb2'  # 네이버 서치어드바이저 HTML 태그 content 값
 GOOGLE_VERIFY = ''  # 구글은 DNS TXT로 확인 (필요 시 meta content 값)
-V = '20261210e'
+V = '20261210n'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -53,7 +53,7 @@ def hero_video():
     for k, cls in (('d', 'cine-v d'), ('m', 'cine-v m')):
         v = _vsrc('hero-' + k) or HERO_V[k]
         if v:
-            out += f'<video class="{cls}" src="{v}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>'
+            out += f'<video class="{cls}" src="{v}"{' poster="/assets/photo/hero-d.webp"' if k == 'd' and os.path.exists(os.path.join(ROOT, 'assets', 'photo', 'hero-d.webp')) else ''} autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>'
     return out
 
 
@@ -101,13 +101,12 @@ REFER = '''
 # ───────────────────────── 홈 ─────────────────────────
 HOME = f'''
 <section class="cine" aria-label="가치멘토팀 대문">
-  {hero_video()}
-  <div class="cine-shade" aria-hidden="true"></div>
+  <div class="cine-media">{hero_video()}</div>
   <div class="wrap cine-in">
     <p class="cine-eye">Better Together · 가치멘토팀</p>
     <h1 class="cine-h">부업, 이제<br>혼자 하지 마세요</h1>
     <p class="cine-s">한 명의 멘토가 아닌 전문 마케팅팀이 광고부터 홈페이지, 고객 응대까지 함께 실행해요.</p>
-    <div class="btns">{cta("pri lg")}<a class="btn glass lg" href="/mentor/">가치멘토팀 소개</a></div>
+    <div class="btns">{cta("pri lg")}<a class="btn line lg" href="/mentor/">가치멘토팀 소개</a></div>
   </div>
   <nav class="cine-items wrap" aria-label="시작할 수 있는 부업">
     <a href="/pieup/"><small>01 · 제품 크리에이터</small><b>파이업</b></a>
@@ -130,7 +129,7 @@ HOME = f'''
 
 <section class="sec"><div class="wrap">
   <div class="rv"><div class="label">Service</div><h2 class="h2">제품도, 글도, 영상도<br>원하는 방식으로 시작해요</h2></div>
-  <div class="svc rv">
+  <div class="svc rail rv">
     <a href="/pieup/">{photo("skincare", "흰색 화장품 병들이 놓인 욕실 선반")}<small>파이업 · 제품 크리에이터</small><h3 class="h3">써 보고 알리는 화장품 부업</h3><p>크리에이터 세트 365,000원. 화장품과 AI 프로그램 2종을 받고 바로 베이직 등급이 돼요.</p><span class="tlink">파이업 보기</span></a>
     <a href="/ddbu/">{photo("writing-sofa", "소파에서 노트북으로 글을 쓰는 여성")}<small>띄부띄부 · AI 원고</small><h3 class="h3">원하는 시간에 하는 글 일감</h3><p>AI 원고 도구로 업체 홍보글을 쓰고 검수해요. 일반회원 건당 4,000~18,000원.</p><span class="tlink">띄부띄부 보기</span></a>
     <a href="/reelfix/">{photo("video-cafe", "카페에서 휴대폰으로 세로 영상을 편집하는 남성")}<small>릴픽스 · AI 영상</small><h3 class="h3">대본만 넣으면 완성되는 영상</h3><p>숏폼 · 가로 영상을 AI로 만들고, 원하면 영상 일감까지 받아요.</p><span class="tlink">릴픽스 보기</span></a>
@@ -194,7 +193,7 @@ MENTOR = f'''
 </div></section>
 
 <section class="sec tight"><div class="wrap">
-  <div class="photos3 rv">
+  <div class="photos3 rail rv">
     {photo("worker-phone", "퇴근 후 소파에서 휴대폰을 보는 직장인")}
     {photo("home-laptop", "집에서 노트북으로 일하는 여성")}
     {photo("senior-tablet", "창가에서 태블릿을 들고 웃는 중년 여성")}
@@ -572,7 +571,7 @@ def _gcard(a):
 
 
 GUIDE = ''.join(
-    f'''<section class="sec tight{' gray' if i % 2 else ''}"><div class="wrap">
+    f'''<section class="sec tight{' gray' if i % 2 else ''}" id="g-{gk}"><div class="wrap">
   <div class="row2 rv"><div><div class="label">Guide {i + 1:02d}</div></div><div><h2 class="h2">{gname}</h2><p class="lead">{gsub}</p></div></div>
   <div class="glist rv">{''.join(_gcard(a) for a in ARTICLES if a['group'] == gk)}</div>
 </div></section>''' for i, (gk, gname, gsub) in enumerate(GROUPS))
@@ -614,35 +613,73 @@ for a in ARTICLES:
 
 
 # ───────────────────────── 템플릿 ─────────────────────────
-LOGO = ('<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#3182f6"/>'
+LOGO = ('<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="12" fill="#111"/>'
         '<path d="M7.5 16.5l3.6-3.6 2.8 2.8 4.6-5.2" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+
+
+SEARCH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L20 20"/></svg>'
+X_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+POPULAR = ['파이업', '띄부띄부', '릴픽스', '재택부업', '직장인 투잡', 'AI 부업', '다단계', '블로그']
 
 
 def gnb(path):
     def cur(h):
         return ' aria-current="page"' if path.startswith(h) else ''
     links = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in NAV)
-    return (f'<header class="gnb"><div class="wrap"><a class="brand" href="/" aria-label="{BRAND} 홈">{LOGO}{BRAND}</a>'
-            f'<nav class="menu" aria-label="주 메뉴">{links}</nav>{cta("pri sm")}'
-            f'<button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span></button></div></header>'
-            f'<nav class="drawer" id="drawer" aria-label="모바일 메뉴"><a href="/">홈</a>{links}<a href="/faq/"{cur("/faq/")}>자주 묻는 질문</a></nav>')
+    ext = (f'<a href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a>'
+           '<a href="https://www.띄부띄부.com" target="_blank" rel="noopener">띄부띄부</a><a href="https://www.릴픽스.com" target="_blank" rel="noopener">릴픽스</a>')
+    mega = (
+        '<div><h4>가치멘토팀</h4><a href="/mentor/">가치멘토팀 소개</a><a href="/benefit/">멘티 혜택</a><a href="/faq/">자주 묻는 질문</a>'
+        f'<a href="{KAKAO}" target="_blank" rel="noopener">카톡 상담하기</a></div>'
+        '<div><h4>부업 시작하기</h4><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/bundle/">통합 패키지</a></div>'
+        '<div><h4>부업 가이드</h4>' + ''.join(f'<a href="/guide/#g-{k}">{n}</a>' for k, n, _ in GROUPS) + '<a href="/guide/">전체 가이드</a></div>'
+        f'<div><h4>공식 사이트</h4>{ext}</div>')
+    dlinks = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in [('/', '홈')] + NAV + [('/faq/', '자주 묻는 질문')])
+    chips = ''.join(f'<button type="button">{w}</button>' for w in POPULAR)
+    return (f'<div class="util"><div class="wrap"><span>Better Together · {BRAND}</span><nav aria-label="빠른 링크"><a href="/faq/">자주 묻는 질문</a>'
+            f'<a href="/guide/">부업 가이드</a><a href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a><a href="{KAKAO}" target="_blank" rel="noopener">카톡 상담하기</a></nav></div></div>'
+            f'<header class="gnb"><div class="wrap"><a class="brand" href="/" aria-label="{BRAND} 홈">{LOGO}{BRAND}</a>'
+            f'<nav class="menu" aria-label="주 메뉴">{links}</nav><div class="tools">'
+            f'<button class="sbtn" type="button" aria-label="부업 가이드 검색" aria-controls="search">{SEARCH_SVG}<span>검색</span></button>{cta("pri sm")}'
+            f'<button class="burger" aria-label="메뉴 열기" aria-expanded="false" aria-controls="drawer"><span></span></button></div></div>'
+            f'<div class="mega" id="mega"><div class="wrap">{mega}</div></div></header>'
+            f'<div class="notice"><p>{DISCLAIMER}</p></div>'
+            '<div class="scrim" aria-hidden="true"></div>'
+            f'<nav class="drawer" id="drawer" aria-label="모바일 메뉴"><button class="dr-x" type="button" aria-label="메뉴 닫기">{X_SVG}</button>'
+            f'<div class="dr-main">{dlinks}</div>'
+            f'<div class="dr-join"><p>혼자 고민하지 말고 팀에게 물어보세요. 파이업으로 시작할지, 띄부띄부 · 릴픽스로 넓힐지 내 상황에 맞춰 함께 정해요.</p>'
+            f'<div class="btns">{cta("pri")}<a class="btn line" href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a></div></div>'
+            f'<div class="dr-sub">{ext}</div></nav>'
+            f'<div class="search" id="search" role="dialog" aria-modal="true" aria-label="부업 가이드 검색" hidden><div class="s-panel">'
+            f'<div class="wrap s-bar"><a class="brand" href="/" aria-label="{BRAND} 홈">{LOGO}</a>'
+            f'<label class="s-in">{SEARCH_SVG}<input type="search" id="sq" placeholder="부업 가이드 검색" autocomplete="off" aria-label="검색어"></label>'
+            f'<button class="s-x" type="button">취소</button></div>'
+            f'<div class="wrap s-body"><div class="s-pop"><p class="s-h">인기 검색어</p><div class="chips">{chips}</div></div>'
+            '<div class="s-res" hidden><div><p class="s-h">추천 검색어</p><ul id="ssug"></ul></div><div class="s-cards" id="scards"></div></div>'
+            '<p class="s-none" hidden>찾는 글이 없어요. 다른 검색어로 찾아보거나 <a href="/guide/">전체 가이드</a>를 확인하세요.</p></div></div></div>')
 
 
 FOOT_GUIDES = ('what-is-gachibuup', 'ai-side-job', 'work-from-home', 'office-worker-side-job', 'mom-side-job', 'blog-side-job', 'mlm-check', 'pieup-grade')
 
 
 def footer():
+    idx = json.dumps([{'t': a['title'], 's': a['slug'], 'g': a['tag'], 'd': a['desc']} for a in ARTICLES], ensure_ascii=False).replace('</', '<\\/')
+    col = lambda h, body: f'<div class="fc"><button class="fh" type="button" aria-expanded="false">{h}</button><div class="fl">{body}</div></div>'
     return f'''<footer class="ft"><div class="wrap">
   <div class="cols">
-    <div><h4>{BRAND}</h4><p>가치멘토팀은 가치창업가들이 운영하는 부업 전문 마케팅팀입니다.<br>파이업 · 띄부띄부 · 릴픽스는 주식회사 제이비엠파트너스의 서비스이며, 상품 판매 · 결제 · 환불은 각 서비스가 직접 처리합니다.<br>가격 · 일감 · 단가는 각 공식 사이트 기준(2026년 11~12월 확인)이며 변경될 수 있고, 수익을 보장하지 않습니다.<br>사이트의 인물 · 제품 사진은 이해를 돕기 위한 연출 이미지이며, 일감 · 작업 화면은 촬영 시점 화면입니다.</p></div>
-    <div><h4>공식 사이트</h4><a href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a><a href="https://www.띄부띄부.com" target="_blank" rel="noopener">띄부띄부</a><a href="https://www.릴픽스.com" target="_blank" rel="noopener">릴픽스</a></div>
-    <div><h4>부업 가이드</h4>{''.join(f'<a href="/guide/{a["slug"]}/">{a["tag"]}</a>' for a in ARTICLES if a['slug'] in FOOT_GUIDES)}<a href="/guide/">전체 가이드</a></div>
-    <div><h4>바로가기</h4>{''.join(f'<a href="{h}">{t}</a>' for h, t in NAV)}<a href="/faq/">자주 묻는 질문</a><a href="{KAKAO}" target="_blank" rel="noopener">카톡 상담하기</a></div>
+    {col("바로가기", ''.join(f'<a href="{h}">{t}</a>' for h, t in NAV) + '<a href="/faq/">자주 묻는 질문</a>')}
+    {col("부업 가이드", ''.join(f'<a href="/guide/{a["slug"]}/">{a["tag"]}</a>' for a in ARTICLES if a['slug'] in FOOT_GUIDES) + '<a href="/guide/">전체 가이드</a>')}
+    {col("공식 사이트", f'<a href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a><a href="https://www.띄부띄부.com" target="_blank" rel="noopener">띄부띄부</a><a href="https://www.릴픽스.com" target="_blank" rel="noopener">릴픽스</a>')}
+    <div class="fside"><a href="{KAKAO}" target="_blank" rel="noopener">{CHAT}카톡 상담하기</a></div>
   </div>
-  <p class="disc">{DISCLAIMER}</p>
-  <p class="mt8">© 2026 {BRAND}</p>
+  <div class="legal">
+    <p class="copy">© 2026 {BRAND}</p>
+    <p class="disc">{DISCLAIMER}</p>
+    <p>가치멘토팀은 가치창업가들이 운영하는 부업 전문 마케팅팀입니다.<br>파이업 · 띄부띄부 · 릴픽스는 주식회사 제이비엠파트너스의 서비스이며, 상품 판매 · 결제 · 환불은 각 서비스가 직접 처리합니다.<br>가격 · 일감 · 단가는 각 공식 사이트 기준(2026년 11~12월 확인)이며 변경될 수 있고, 수익을 보장하지 않습니다.<br>사이트의 인물 · 제품 사진은 이해를 돕기 위한 연출 이미지이며, 일감 · 작업 화면은 촬영 시점 화면입니다.</p>
+  </div>
 </div></footer>
-<div class="fixcta">{cta("pri")}</div>'''
+<div class="fixcta">{cta("pri")}</div>
+<script type="application/json" id="gidx">{idx}</script>'''
 
 
 def jsonld(p):
@@ -727,10 +764,10 @@ def render(p):
 <!-- /PIEUP-SEO:head -->
 <meta name="theme-color" content="#ffffff">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="/assets/site.css?v={V}">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%233182f6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%23111111'/%3E%3C/svg%3E">
 </head>
 <body class="{'home' if p['path'] == '/' else ''}">
 {gnb(p['path'])}
