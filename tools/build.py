@@ -17,7 +17,7 @@ REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
 NAVER_VERIFY = '4964edc75914bca8c649562c11ec01dbb58bbfb2'  # 네이버 서치어드바이저 HTML 태그 content 값
 GOOGLE_VERIFY = ''  # 구글은 DNS TXT로 확인 (필요 시 meta content 값)
-V = '20261210q'
+V = '20261210s'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -96,7 +96,7 @@ REFER = '''
   <div class="card" style="background:var(--accs)"><small>통합 패키지 549만 원 소개</small><b>실적 1건당 최대 400만 원</b><p>띄부띄부 + 릴픽스를 함께 소개할 때</p></div>
   <div class="card"><small>릴픽스 449만 원 패키지 소개</small><b>실적 1건당 최대 325만 원</b><p>12개월 할부 가능, 등급 변경 불가</p></div>
 </div>
-<p class="note">소개 수수료는 본사 기준에 따른 실적 1건당 최대 금액이에요. 소개받은 분이 환불하면 소개 수수료는 미지급되거나 환수돼요. 실제 지급액과 시점은 상담에서 최신 기준으로 안내하며, 수익을 보장하지 않습니다.</p>'''
+<p class="note">소개 수수료는 본사 기준에 따른 실적 1건당 최대 금액이에요. 소개받은 분이 환불하면 소개 수수료는 미지급되거나 환수돼요. 실제 지급액과 시점은 상담에서 최신 기준으로 안내해요.</p>'''
 
 # 가이드 카드 표지 사진 (사이트 연출 사진 9장, 같은 분류 안에서는 겹치지 않게)
 GPHOTO = {
@@ -179,7 +179,7 @@ HOME = f'''
       </div>
       <div class="calc-meta"><span id="cInc">베이직 1세트 · 제품 + AI 프로그램 2종</span></div>
       <div class="calc-meta"><span>총 <b id="cTotal">365,000원</b></span><span>하루 약 <b id="cDay">1,000원</b></span></div>
-      <p class="note">12개월 무이자 할부 가정 단순 계산이에요. 카드사별 조건이 다르고 유이자 시 수수료가 추가되며, 수익을 보장하지 않습니다.</p>
+      <p class="note">12개월 무이자 할부 가정 단순 계산이에요. 카드사별 조건이 다르고 유이자 시 수수료가 추가돼요.</p>
       <div class="btns mt32">{cta("ink")}<a class="btn line" href="/benefit/">단계별 혜택 보기</a></div>
     </div>
     <div class="rv">{photo("call-sofa", "소파에 앉아 웃으며 통화하는 여성")}</div>
@@ -237,7 +237,7 @@ MENTOR = f'''
   </div>
   <div class="steps rv">
     <div><b class="n">01</b><h3>말보다 세팅</h3><p>설명으로 끝내지 않고 랜딩페이지 · 메시지 · 홈페이지를 직접 만들어 드려요.</p></div>
-    <div><b class="n">02</b><h3>숫자는 기준일과 함께</h3><p>가격 · 단가 · 사례에는 출처와 날짜를 붙이고, 수익을 약속하지 않아요.</p></div>
+    <div><b class="n">02</b><h3>숫자는 기준일과 함께</h3><p>가격 · 단가 · 사례에는 출처와 날짜를 붙여요.</p></div>
     <div><b class="n">03</b><h3>한 명에게 묻지 않게</h3><p>퍼널 · 광고 · 콘텐츠 · 상담을 나눠 맡아, 막히는 지점마다 담당이 있어요.</p></div>
     <div><b class="n">04</b><h3>본사 교육은 그대로</h3><p>공동체 활동을 대신하지 않고, 본사 교육이 다루지 않는 마케팅 실행을 더해요.</p></div>
   </div>
@@ -335,7 +335,7 @@ BENEFIT = f'''
     <div class="top"><div class="lv"><small>라이징</small><b>30세트</b><span>1,095만 원</span></div><ul><li>마케팅 퍼널 복제 세팅: 지금 받고 있는 카톡 메시지 · 랜딩페이지 전체를 내 것으로 (가치멘토팀 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템 (가치멘토팀 기준 산정 가치 1,000만 원) + 1년 발송 비용 지원</li><li>가치멘토팀 AI 프로그램 12개월 이용</li><li>건강검진 할인권 10장</li><li class="prev">광고 집행비는 본인 부담</li></ul></div>
     <div><div class="lv"><small>통합 패키지</small><b>띄부띄부 + 릴픽스</b><span>549만 원 (본사 공식가)</span></div><ul><li>띄부띄부 · 릴픽스 전용 홈페이지</li><li>전문 마케팅팀의 사업 확장 지원</li><li>가치멘토팀 AI 프로그램 평생 이용</li><li>건강검진 할인권 10장</li></ul></div>
   </div>
-  <p class="note">가치멘토팀 확정 기준(2026년 12월 10일). 혜택 내용은 이후 변경될 수 있으며, 변경 시 이 페이지에 먼저 반영해요. '상당' · '산정 가치' 금액은 가치멘토팀 자체 산정 기준이며 현금으로 지급하지 않아요. 건강검진 할인권은 전국 33개 대학병원 관련 검진 할인권(장당 50만 원 상당 안내, 양도 가능)이며 현금이나 무료 검진권이 아니에요. 이용 병원 · 할인 금액 · 유효기간은 할인권 이용 안내를 따르고, 장수는 단계별 기준이며 아래 단계 장수와 합산하지 않아요(예: 30세트는 10장). 수익을 보장하지 않습니다.</p>
+  <p class="note">가치멘토팀 확정 기준(2026년 12월 10일). 혜택 내용은 이후 변경될 수 있으며, 변경 시 이 페이지에 먼저 반영해요. '상당' · '산정 가치' 금액은 가치멘토팀 자체 산정 기준이며 현금으로 지급하지 않아요. 건강검진 할인권은 전국 33개 대학병원 관련 검진 할인권(장당 50만 원 상당 안내, 양도 가능)이며 현금이나 무료 검진권이 아니에요. 이용 병원 · 할인 금액 · 유효기간은 할인권 이용 안내를 따르고, 장수는 단계별 기준이며 아래 단계 장수와 합산하지 않아요(예: 30세트는 10장).</p>
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -405,7 +405,7 @@ PIEUP = f'''
     <h3 class="h3">결제금액 − 부가세 − 제품 공급가 − 결제 수수료 = 배분기준금액</h3>
     <p class="body mt16">공헌장려금(등급 장려금 · 기여 장려금)은 '매출'이 아니라 배분기준금액을 기준으로 나눠요. 인스타 · 블로그 · 스레드 홍보 게시물 1건도 기여 활동으로 인정되고, AI 자동 작성 게시물도 인정돼요. 베이직(1세트)도 대상이에요.</p>
     {table(["매출일", "#기여 풀", "#함께 받은 인원", "#1인당"], [["2026년 11월 24일 (화)", "712,505원", "213명", "3,345원"], ["2026년 11월 26일 (목)", "1,389,085원", "236명", "5,885원"]])}
-    <p class="note">실제 배분 화면 기준 사례예요. 1인당 금액은 그날 매출과 참여 인원에 따라 매일 달라지고, 참여자가 늘면 줄어들며, 매출이 없는 날은 지급되지 않아요. 금액 보장이 없고 투자 · 금융상품이 아니에요. 베이직 장려금은 1인 누적 35만 원 한도가 있어요(위 등급은 한도 없음).</p>
+    <p class="note">실제 배분 화면 기준 사례예요. 투자 · 금융상품이 아니에요. 베이직 장려금은 1인 누적 35만 원 한도가 있어요(위 등급은 한도 없음).</p>
   </div></div>
 </div></section>
 
@@ -424,7 +424,7 @@ PIEUP = f'''
   <div class="prices rv">
     <div class="price"><h4>베이직 1세트</h4><div class="p">365,000원</div><ul><li>크리에이터가 되는 기본 1세트</li><li>제품 + AI 프로그램 2종</li><li>월 30,417원 × 12개월</li><li>블로그 자동 포스팅 (가치멘토팀)</li></ul><a class="btn sec" href="https://pie-up.com/p/pack-basic?ref=5KKFMDFC" target="_blank" rel="noopener">베이직으로 시작 ↗</a></div>
     <div class="price best"><span class="tag">추천</span><h4>스타터 (베이직 + 스타터 세트)</h4><div class="p">1,460,000원</div><ul><li>크리에이터 세트 365,000원 (1세트)</li><li>+ 크리에이터 승인 후 스타터 세트 1,095,000원 (실적 3.3세트)</li><li>합계 실적 4.3세트 → 스타터 등급 (풀 2개)</li><li>월 121,667원 × 12개월</li><li>스타터용 내 홈페이지 (가치멘토팀)</li></ul><a class="btn pri" href="https://pie-up.com/p/starter-set?ref=5KKFMDFC" target="_blank" rel="noopener">스타터 세트 보기 ↗</a></div>
-    <div class="price"><h4>라이징 30세트</h4><div class="p">1,095만 원</div><ul><li>마케팅 퍼널 복제 세팅</li><li>자동 메시지 시스템 + 1년 발송비</li><li>광고 집행비는 본인 부담</li></ul>{cta("sec", "상담으로 시작")}</div>
+    <div class="price"><h4>라이징 30세트</h4><div class="p">1,095만 원</div><ul class="perk"><li class="perk-h"><b>가치멘토팀 혜택</b></li><li>마케팅 퍼널 복제 세팅: 지금 받고 있는 카톡 메시지 · 랜딩페이지 전체를 내 이름 · 내 링크로 (가치멘토팀 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템 (가치멘토팀 기준 산정 가치 1,000만 원) + 1년 발송 비용 지원</li><li>가치멘토팀 AI 프로그램 12개월 이용</li><li>건강검진 할인권 10장</li><li>아래 단계 혜택 모두 포함: 블로그 자동 포스팅 · 스타터용 내 홈페이지 · 멘토 소개용 홈페이지 · 쇼츠 영상 생성 프로그램</li><li>월 912,500원 × 12개월</li><li>광고 집행비는 본인 부담</li></ul>{cta("sec", "상담으로 시작")}</div>
   </div>
   <p class="note">구매 버튼은 파이업 공식몰(pie-up.com)로 연결돼요. 스타터 세트는 크리에이터로 승인된 분만 살 수 있는 재구매 패키지라, 먼저 크리에이터 세트(1세트)를 구매해 크리에이터가 된 뒤 추가로 구매해요(공식몰 기준, 2026년 12월 10일 확인). 할부 금액은 무이자 할부 가정 단순 계산이며 카드사별 조건이 달라요. 10 · 30세트는 구매한 제품을 모두 홍보 인증해야 실적이 되고, 1회 100만 원 이상 구매 시 사용 목적 소명이 필요해요. 월 구매 한도 2,000만 원. 단계별 혜택은 <a href="/benefit/">멘티 혜택</a>에서 확인하세요.</p>
 </div></section>
@@ -493,7 +493,7 @@ DDBU = f'''
     <div class="price"><h4>베테랑</h4><div class="p">299만 원</div><ul><li>스마트초안</li><li>기본 도구</li></ul></div>
     <div class="price"><h4>루키</h4><div class="p">99만 원</div><ul><li>기본 도구만</li><li>용역 업무 불가</li></ul></div>
   </div>
-  <p class="note">띄부띄부 공식 사이트 기준(2026년 11월 30일 조회). 스마트초안 계열은 회당 95P, 자동 줄바꿈 45P. 회사가 10,000포인트를 지급한 다음 날부터 7일 이내 환불 요청이 가능하지만, 프로그램을 1회 이상 사용하면 환불이 불가해요. 수익을 보장하지 않습니다.</p>
+  <p class="note">띄부띄부 공식 사이트 기준(2026년 11월 30일 조회). 스마트초안 계열은 회당 95P, 자동 줄바꿈 45P. 회사가 10,000포인트를 지급한 다음 날부터 7일 이내 환불 요청이 가능하지만, 프로그램을 1회 이상 사용하면 환불이 불가해요.</p>
   <div class="row2 mt64 rv"><div><div class="label">Referral</div></div><div><h2 class="h3">띄부띄부를 소개하면 생기는 수익</h2></div></div>
   <div class="rv">{REFER}</div>
 </div></section>
@@ -550,7 +550,7 @@ REELFIX = f'''
 <section class="sec"><div class="wrap">
   <div class="row2 rv"><div><div class="label">Pay</div></div><div><h2 class="h2">편집자 등급이 오르면<br>단가가 올라가요</h2></div></div>
   <div class="rv">{table(["일감", "#새싹 · 주니어", "#시니어", "#리드"], [["영상", "1,200원 (+픽 300)", "2,500원 (+1,500)", "4,000원 (+2,000)"], ["이펙트", "500원", "1,000원", "1,500원"], ["대본", "건당 500원", "", ""], ["크리에이터 전용", "6,000~30,000원", "", ""]], hi=(3,))}</div>
-  <p class="note">reel-fix.com 공개 단가 기준(2026-09-22). 편집자 등급: 새싹 → 주니어 → 시니어 → 리드, 회원 등급: 일반 → 크리에이터 → 대표크리에이터. 일감은 선택이며 수익을 보장하지 않아요.</p>
+  <p class="note">reel-fix.com 공개 단가 기준(2026-09-22). 편집자 등급: 새싹 → 주니어 → 시니어 → 리드, 회원 등급: 일반 → 크리에이터 → 대표크리에이터. 일감은 선택이에요.</p>
   <div class="row2 mt64 rv"><div><div class="label">Package</div></div><div><h2 class="h2">릴픽스 패키지 가격</h2></div></div>
   <div class="prices rv">
     <div class="price"><h4>PRO</h4><div class="p">298만 원</div><ul><li>AI 영상 제작 기본 기능</li></ul></div>
@@ -618,19 +618,19 @@ PAGES = [
       body=MENTOR, faq=faqs('hq', 'mentee', 'official'), prio='0.9'),
  dict(path='/benefit/', title='가치멘토팀 멘티 혜택 – 구매 단계별 베네핏 안내', crumb='멘티 혜택',
       desc='웨비나 참여부터 베이직, 스타터, 10세트, 30세트, 통합 패키지까지 가치멘토팀 멘티가 받는 단계별 혜택을 정리했어요. 블로그 자동 포스팅, 전용 홈페이지, 퍼널 복제 세팅.',
-      body=BENEFIT, faq=faqs('mentee', 'fee', 'guarantee'), prio='0.9'),
+      body=BENEFIT, faq=faqs('mentee', 'fee'), prio='0.9'),
  dict(path='/pieup/', title='파이업 부업 총정리 – 크리에이터 세트 · 수익 구조 · 등급', crumb='파이업',
       desc='파이업 크리에이터 세트 8종(365,000원), 4가지 수익 구조, 공헌장려금 계산법, 11단계 등급, 정산과 환불까지 공식 사이트 기준으로 정리했어요. 2026년 12월 기준.',
       body=PIEUP, faq=faqs('pieup_what', 'free', 'basic_only', 'limit', 'mlm', 'fee', 'basic', 'tax', 'skin', 'pieup_refund'), prio='0.9'),
  dict(path='/ddbu/', title='띄부띄부 부업 – AI 원고 일감 · 단가 · 패키지 가격', crumb='띄부띄부',
       desc='띄부띄부 AI 원고 부업의 실제 일감 화면, AI 원고 도구, 건당 단가(4,000~35,000원), 패키지 가격(99만~449만 원), 환불 조건을 정리했어요. 2026년 11월 기준.',
-      body=DDBU, faq=faqs('ddbu_what', 'phone', 'mpocket', 'ddbu_refund', 'guarantee'), prio='0.9'),
+      body=DDBU, faq=faqs('ddbu_what', 'phone', 'mpocket', 'ddbu_refund'), prio='0.9'),
  dict(path='/reelfix/', title='릴픽스 부업 – AI 영상 일감 · 편집자 단가 · 패키지 가격', crumb='릴픽스',
       desc='릴픽스 AI 영상 부업의 제작 흐름, 숏폼·가로 영상 예시, 편집자 등급별 단가, 패키지 가격(298만~449만 원)을 정리했어요. 2026년 12월 기준.',
-      body=REELFIX, faq=faqs('reelfix_what', 'diff', 'reelfix_refund', 'guarantee'), prio='0.9'),
+      body=REELFIX, faq=faqs('reelfix_what', 'diff', 'reelfix_refund'), prio='0.9'),
  dict(path='/bundle/', title='띄부띄부 + 릴픽스 통합 패키지 549만 원과 소개 수익', crumb='통합 패키지',
       desc='띄부띄부 레전드프로와 릴픽스 MASTER PLUS를 함께 받는 본사 공식 통합 패키지(549만 원, 정가 898만 원)와 소개 수수료 기준, 꼭 확인할 조건을 정리했어요.',
-      body=BUNDLE, faq=faqs('diff', 'ddbu_refund', 'reelfix_refund', 'guarantee'), prio='0.8'),
+      body=BUNDLE, faq=faqs('diff', 'ddbu_refund', 'reelfix_refund'), prio='0.8'),
  dict(path='/faq/', title='파이업 · 띄부띄부 · 릴픽스 자주 묻는 질문', crumb='FAQ',
       desc='파이업 다단계 여부, 가입비, 수익 보장, 세금, 제품 사용감, 띄부띄부·릴픽스 차이와 환불까지 자주 묻는 질문에 공식 자료 기준으로 답했어요.',
       hero=('파이업 · 띄부띄부 · 릴픽스<br>자주 묻는 질문', '다단계 여부, 비용, 수익, 세금, 제품 사용감, 환불까지 공식 자료 기준으로 답했어요.'),
@@ -758,7 +758,7 @@ def article_page(a):
 <div class="meta">{BRAND} · {a.get('date', TODAY).replace('-', '.')} 작성 · 공식 자료 기준</div>
 <div class="answer">{a['answer']}</div>
 {a['body']}
-<div class="src"><b>출처 · 기준일</b><br>{a['src']}. 가격 · 단가 · 정책은 변경될 수 있으니 결정 전에 각 공식 사이트를 확인하세요. 이 글은 수익을 보장하지 않습니다.</div>
+<div class="src"><b>출처 · 기준일</b><br>{a['src']}. 가격 · 단가 · 정책은 변경될 수 있으니 결정 전에 각 공식 사이트를 확인하세요.</div>
 <div class="btns mt32">{cta("pri")}</div>
 <h2>함께 읽으면 좋은 가이드</h2>
 <div class="next">{nxt}</div>

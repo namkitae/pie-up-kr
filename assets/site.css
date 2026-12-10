@@ -133,6 +133,7 @@ button{font:inherit;color:inherit}
 .btn.lg{height:52px;padding:0 28px}
 @media(max-width:760px){.btn.lg{height:48px;padding:0 20px}}
 .btn svg{width:18px;height:18px;flex:none}
+.btn.sec{padding-top:0;padding-bottom:0}
 .btn.kakao{background:#FEE500;color:#191919}.btn.kakao:hover{background:#F4D800}.btn.kakao svg{fill:#191919;color:#191919}
 .btns{display:flex;gap:8px;flex-wrap:wrap}
 .center .btns{justify-content:center}
@@ -258,6 +259,7 @@ tr.hi td:first-child{box-shadow:inset 3px 0 0 var(--ink);padding-left:16px}
 .price li{padding:4px 0 4px 16px;position:relative}
 .price li::before{content:"";position:absolute;left:0;top:15px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
 .price .btn{margin-top:auto;width:100%}
+.price li.perk-h{padding-left:0;margin-bottom:2px}.price li.perk-h::before{display:none}.price li.perk-h b{font-size:14px;color:var(--acc)}
 .price ul+.btn{margin-top:24px}
 
 /* ── 선택 그리드 (사이즈 선택형) ── */
