@@ -307,3 +307,51 @@ tr.hi td{background:var(--accs)}
 .js .rv.on{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}*{scroll-behavior:auto!important}}
 @media(max-width:600px){.gnb .btn{display:none}.burger{margin-left:auto}}
+.ph video,.wide video{width:100%;height:100%;object-fit:cover;display:block}
+.r43{aspect-ratio:4/3}
+/* 첫 화면 등장 순서 */
+.js .hero .rv{transition-duration:1s}
+.js .hero .photos3 .ph{opacity:0;transform:translateY(32px) scale(.98);transition:opacity 1s cubic-bezier(.22,1,.36,1),transform 1.2s cubic-bezier(.22,1,.36,1)}
+.js .hero .photos3.on .ph{opacity:1;transform:none}
+.js .hero .photos3.on .ph:nth-child(2){transition-delay:.12s}
+.js .hero .photos3.on .ph:nth-child(3){transition-delay:.24s}
+@media(prefers-reduced-motion:reduce){.js .hero .photos3 .ph{opacity:1;transform:none}}
+
+/* ── 홈 대문: 전체 화면 영상 히어로 ── */
+.home main{padding-top:0}
+.cine{position:relative;min-height:100vh;min-height:100svh;background:#0b0f14;color:#fff;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;isolation:isolate}
+.cine-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:0;transition:opacity 1s ease;transform:scale(1.04);animation:settle 2.4s cubic-bezier(.22,1,.36,1) forwards}
+.cine-v.ready{opacity:1}
+.cine-v.m{display:none}
+@media(max-width:700px){.cine-v.d{display:none}.cine-v.m{display:block}}
+@keyframes settle{to{transform:none}}
+.cine-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(11,15,20,.35) 0%,rgba(11,15,20,0) 30%,rgba(11,15,20,.2) 55%,rgba(11,15,20,.82) 100%)}
+.cine-in{padding-top:140px;padding-bottom:40px;width:100%}
+.cine-eye{font-size:15px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.8);margin-bottom:20px}
+.cine-h{font-size:clamp(48px,8.4vw,112px);font-weight:700;line-height:1.08;letter-spacing:-.045em;text-shadow:0 16px 38px rgba(0,0,0,.3)}
+.cine-s{font-size:clamp(17px,1.6vw,21px);line-height:1.65;color:rgba(255,255,255,.86);max-width:36rem;margin-top:24px;text-shadow:0 2px 18px rgba(0,0,0,.42)}
+.cine .btns{margin-top:36px}
+.btn.glass{background:rgba(255,255,255,.14);color:#fff;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.btn.glass:hover{background:rgba(255,255,255,.24)}
+.cine-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;padding-bottom:40px;border-top:1px solid rgba(255,255,255,.2);margin-top:56px}
+.cine-items a{display:flex;flex-direction:column;gap:4px;padding:22px 0 0;color:#fff;transition:opacity .2s}
+.cine-items a:hover{opacity:.75}
+.cine-items small{font-size:13px;color:rgba(255,255,255,.65);font-weight:600}
+.cine-items b{font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.cine-items b::after{content:"";width:8px;height:8px;border-top:2px solid #fff;border-right:2px solid #fff;transform:rotate(45deg)}
+.js .cine-in>*{opacity:0;transform:translateY(24px);animation:rise .9s cubic-bezier(.22,1,.36,1) forwards}
+.js .cine-in>:nth-child(2){animation-delay:.12s}.js .cine-in>:nth-child(3){animation-delay:.24s}.js .cine-in>:nth-child(4){animation-delay:.36s}
+.js .cine-items{opacity:0;animation:rise .9s .5s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.cine-v{animation:none;transform:none}.js .cine-in>*,.js .cine-items{animation:none;opacity:1;transform:none}}
+@media(max-width:700px){.cine-items{grid-template-columns:1fr;margin-top:40px}.cine-items a{flex-direction:row;justify-content:space-between;align-items:center;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.15)}}
+/* 홈 상단 메뉴: 영상 위에서는 투명·흰 글씨 */
+.home .gnb:not(.scrolled){background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.home .gnb:not(.scrolled) .brand,.home .gnb:not(.scrolled) .menu a{color:#fff}
+.home .gnb:not(.scrolled) .menu a{color:rgba(255,255,255,.82)}
+.home .gnb:not(.scrolled) .burger span,.home .gnb:not(.scrolled) .burger span::before,.home .gnb:not(.scrolled) .burger span::after{background:#fff}
+.home.nav-open .gnb{background:#fff}.home.nav-open .gnb .brand{color:var(--ink)}
+.home.nav-open .gnb .burger span::before,.home.nav-open .gnb .burger span::after{background:var(--ink)}
+
+/* 카카오 상담 버튼: 카카오 옐로 */
+.btn.kakao{background:#FEE500;color:#191919}.btn.kakao:hover{background:#F4D800}.btn.kakao svg{fill:#191919;color:#191919}

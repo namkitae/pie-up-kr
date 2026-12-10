@@ -77,6 +77,12 @@
       es.forEach(function (e) { e.isIntersecting ? vis.add(e.target) : vis.delete(e.target); });
       fx.classList.toggle('hide', vis.size > 0);
     });
-    document.querySelectorAll('.hero .btns,.band,.ft').forEach(function (el) { io2.observe(el); });
+    document.querySelectorAll('.hero .btns,.cine .btns,.band,.ft').forEach(function (el) { io2.observe(el); });
   }
 })();
+/* 대문 영상: 준비되면 서서히 보이기 */
+document.querySelectorAll('.cine-v').forEach(function (v) {
+  var on = function () { v.classList.add('ready'); };
+  if (v.readyState >= 2) on(); else v.addEventListener('loadeddata', on);
+  var p = v.play(); if (p) p.catch(function () {});
+});

@@ -15,7 +15,7 @@ BRAND = '가치멘토팀'
 KAKAO = 'https://pf.kakao.com/_ysTeX/chat'
 REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
-V = '20261210c'
+V = '20261210d'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -25,7 +25,7 @@ CHAT = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d
 
 
 def cta(cls='pri', label='카톡 상담하기'):
-    return f'<a class="btn {cls}" href="{KAKAO}" target="_blank" rel="noopener">{CHAT}<span>{label}</span></a>'
+    return f'<a class="btn {cls} kakao" href="{KAKAO}" target="_blank" rel="noopener">{CHAT}<span>{label}</span></a>'
 
 
 def vid(name, label=''):
@@ -33,8 +33,34 @@ def vid(name, label=''):
     return f'<video src="/assets/m/{name}" muted loop playsinline preload="metadata"{al}></video>'
 
 
+# 사진 이름 → 움직이는 영상(힉스필드). 파일이 assets/v/ 에 있으면 사진 대신 영상으로 보여준다.
+MOTION = {}
+
+
+def _vsrc(name):
+    if os.path.exists(os.path.join(ROOT, 'assets', 'v', name + '.mp4')):
+        return f'/assets/v/{name}.mp4'
+    return MOTION.get(name)
+
+
+HERO_V = {'d': None, 'm': None}  # 대문 영상 (assets/v/hero-d.mp4, hero-m.mp4 또는 힉스필드 주소)
+
+
+def hero_video():
+    out = ''
+    for k, cls in (('d', 'cine-v d'), ('m', 'cine-v m')):
+        v = _vsrc('hero-' + k) or HERO_V[k]
+        if v:
+            out += f'<video class="{cls}" src="{v}" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video>'
+    return out
+
+
 def photo(name, alt, cls='ph', eager=False):
     ld = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    v = _vsrc(name)
+    if v:
+        return (f'<div class="{cls}"><video src="{v}" poster="/assets/photo/{name}.webp" muted loop playsinline '
+                f'preload="{"auto" if eager else "none"}" aria-label="{alt}"></video></div>')
     return f'<div class="{cls}"><img src="/assets/photo/{name}.webp" alt="{alt}" {ld}></div>'
 
 
@@ -72,18 +98,21 @@ REFER = '''
 
 # ───────────────────────── 홈 ─────────────────────────
 HOME = f'''
-<section class="hero"><div class="wrap">
-  <div class="rv">
-    <h1 class="h1">한 명의 멘토가 아닌,<br>전문 마케팅팀과 시작하는 부업</h1>
-    <p class="lead">파이업 · 띄부띄부 · 릴픽스. 시작은 혼자여도 괜찮아요. 광고, 홈페이지, 고객 응대까지 가치멘토팀이 나눠 맡아 함께 실행해요.</p>
-    <div class="btns">{cta("pri lg")}<a class="btn sec lg" href="/pieup/">파이업 알아보기</a></div>
+<section class="cine" aria-label="가치멘토팀 대문">
+  {hero_video()}
+  <div class="cine-shade" aria-hidden="true"></div>
+  <div class="wrap cine-in">
+    <p class="cine-eye">Better Together · 가치멘토팀</p>
+    <h1 class="cine-h">부업, 이제<br>혼자 하지 마세요</h1>
+    <p class="cine-s">한 명의 멘토가 아닌 전문 마케팅팀이 광고부터 홈페이지, 고객 응대까지 함께 실행해요.</p>
+    <div class="btns">{cta("pri lg")}<a class="btn glass lg" href="/mentor/">가치멘토팀 소개</a></div>
   </div>
-  <div class="photos3 mt64 rv">
-    {photo("home-laptop", "집 주방 테이블에서 노트북으로 일하는 여성", eager=True)}
-    {photo("worker-phone", "퇴근 후 소파에서 휴대폰을 보는 직장인")}
-    {photo("senior-tablet", "창가에서 태블릿을 들고 웃는 중년 여성")}
-  </div>
-</div></section>
+  <nav class="cine-items wrap" aria-label="시작할 수 있는 부업">
+    <a href="/pieup/"><small>01 · 제품 크리에이터</small><b>파이업</b></a>
+    <a href="/ddbu/"><small>02 · AI 원고</small><b>띄부띄부</b></a>
+    <a href="/reelfix/"><small>03 · AI 영상</small><b>릴픽스</b></a>
+  </nav>
+</section>
 
 <section class="sec gray"><div class="wrap">
   <div class="row2 rv">
@@ -94,7 +123,7 @@ HOME = f'''
       <a class="tlink mt24" href="/mentor/">가치멘토팀 소개</a>
     </div>
   </div>
-  <div class="wide mt64 rv"><img src="/assets/photo/team-plan.webp" alt="테이블 위 노트북과 퍼널 도표를 함께 보며 계획하는 팀" loading="lazy"></div>
+  {photo("team-plan", "테이블 위 노트북과 퍼널 도표를 함께 보며 계획하는 팀", cls="wide mt64 rv")}
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -143,7 +172,7 @@ HOME = f'''
 '''
 
 # ───────────────────────── 가치멘토팀 (토스 팀형) ─────────────────────────
-VIDS = [('베이직 1강 · 수익', '세트 · 링크 수익, 장려금, 출금', 'f13FCt_EU-4'), ('베이직 2강 · 제품', '제품 특성과 세트 선택', 'zBolJCHVnJk'),
+_UNUSED_VIDS = [('베이직 1강 · 수익', '세트 · 링크 수익, 장려금, 출금', 'f13FCt_EU-4'), ('베이직 2강 · 제품', '제품 특성과 세트 선택', 'zBolJCHVnJk'),
         ('베이직 3강 · 홍보 기본편', '지인 소개, 온라인 홍보', 'beUwb7w8P2Y'), ('베이직 3강 · 블로그편', '노출 공식, 소통 타깃팅', 'lEUncaZ4IAg'),
         ('베이직 3강 · 인스타편', '후킹 · CTA, 광고 표기', 'FnViGPO4mPY'), ('베이직 3강 · 기타편', '홍보글 재활용, 하루 루틴', '3M6Tq6wMBUw'),
         ('파이업방 룰', '공유 · 피드백 문화', 'MVUbiK9JsL8'), ('레버리지의 마법', '하루 홍보물 1개 + 연락 1명', 'rz5PexKa0TQ')]
@@ -194,7 +223,7 @@ MENTOR = f'''
     <div class="card"><small>광고 · SNS</small><b>내 글이 보이게</b><p>유료광고 운영, 블로그 · 인스타 마케팅, 콘텐츠 제작</p></div>
     <div class="card"><small>교육 · 상담</small><b>막힐 때 바로</b><p>AI 활용 교육, 문의 응대 · 구매 전환 피드백</p></div>
   </div>
-  <div class="wide mt48 rv"><img src="/assets/photo/team-plan.webp" alt="테이블 위 노트북과 퍼널 도표를 함께 보며 계획하는 팀" loading="lazy"></div>
+  {photo("team-plan", "테이블 위 노트북과 퍼널 도표를 함께 보며 계획하는 팀", cls="wide mt48 rv")}
 </div></section>
 
 <section class="sec"><div class="wrap">
@@ -213,10 +242,15 @@ MENTOR = f'''
 <section class="sec gray"><div class="wrap">
   <div class="row2 rv">
     <div><div class="label">Education</div></div>
-    <div><h2 class="h2">본사 교육 영상,<br>미리 보세요</h2></div>
+    <div><h2 class="h2">결제 후 함께 듣는<br>본사 교육 과정</h2><p class="lead mt16">크리에이터 세트를 구매하면 본사 교육을 순서대로 들을 수 있어요. 가치멘토팀은 강의 내용을 실제 홍보로 옮기도록 단톡방에서 함께 점검해요.</p></div>
   </div>
-  <div class="vids rv">{''.join(f'<a href="https://youtu.be/{v}" target="_blank" rel="noopener"><div><b>{t}</b><span>{d}</span></div></a>' for t, d, v in VIDS)}</div>
-  <p class="note">파이업교육자료 채널의 공개 영상이에요. 하루 활동 루틴은 블로그 주 3개, 인스타 영상 하루 1개, 지인에게 이야기하기 정도이며 결과를 보장하지 않아요. 인스타 홍보 시 첫 줄에 #광고 또는 #파이업크리에이터 표기가 필수예요.</p>
+  <div class="steps rv">
+    <div><b class="n">1강</b><h3>수익 구조 배우기</h3><p>세트 · 링크 수익, 등급 · 기여 장려금, 출금과 정산 일정</p></div>
+    <div><b class="n">2강</b><h3>제품 배우기</h3><p>룰루뷰 제품 특성, 피부 고민별 세트 선택</p></div>
+    <div><b class="n">3강</b><h3>홍보 방법 배우기</h3><p>지인 소개 · 블로그 · 인스타 · 기타 채널 홍보와 하루 활동 루틴</p></div>
+    <div><b class="n">+</b><h3>공동체 · 레버리지</h3><p>파이업방 공유 · 피드백 문화, 꾸준히 이어가는 활동 방법</p></div>
+  </div>
+  <p class="note">교육 영상은 구매 후 제공돼요. 인스타 홍보 시 첫 줄에 #광고 또는 #파이업크리에이터 표기가 필수예요.</p>
 </div></section>
 '''
 
@@ -374,7 +408,7 @@ DDBU = f'''
     <p class="lead">'띄어쓰기 부업'에서 나온 이름이에요. AI 원고 도구로 광고주가 의뢰한 업체 홍보글을 쓰거나 검수하고, 매주 정산받아요.</p>
     <div class="btns">{cta("pri lg")}<a class="btn sec lg" href="/guide/what-is-ddbu/">시작 순서 보기</a></div>
   </div>
-  <div class="wide mt64 rv"><img src="/assets/photo/writing-sofa.webp" alt="소파에서 노트북으로 글을 쓰는 여성" fetchpriority="high"></div>
+  {photo("writing-sofa", "소파에서 노트북으로 글을 쓰는 여성", cls="wide mt64 rv", eager=True)}
 </div></section>
 
 <section class="sec tight"><div class="wrap">
@@ -463,7 +497,7 @@ REELFIX = f'''
   </div>
   <hr class="hr">
   <div class="feat rev rv">
-    <div class="ph" style="aspect-ratio:4/3">{'<img src="/assets/photo/video-cafe.webp" alt="카페에서 휴대폰으로 세로 영상을 편집하는 남성" loading="lazy">'}</div>
+    {photo("video-cafe", "카페에서 휴대폰으로 세로 영상을 편집하는 남성", cls="ph r43")}
     <div><div class="label">Work</div><h2 class="h3">원하면 영상 일감까지</h2><p class="body">트레이닝 약 2~3일 뒤부터 영상 일감을 받을 수 있어요. 메인 사이트에는 용역 일감 2,000~120,000원, 협찬 일감 12,000~300,000원 범위가 표기돼 있어요. 광고주를 직접 연결하면 의뢰비의 20%가 고정 수익으로 표기돼 있어요. 일감은 선택이에요.</p></div>
   </div>
 </div></section>
@@ -542,7 +576,7 @@ GUIDE = '''
 PAGES = [
  dict(path='/', title='파이업 부업 · 띄부띄부 · 릴픽스 | 가치멘토팀 – 한 명의 멘토가 아닌 전문 마케팅팀',
       desc='파이업 부업, 띄부띄부 AI 원고 부업, 릴픽스 AI 영상 부업을 한 명의 멘토가 아닌 전문 마케팅팀과 시작하세요. 시작 비용, 수익 구조, 단계별 멘티 혜택을 정리했어요.',
-      body=HOME, faq=faqs('official', 'pieup_what', 'free', 'mlm', 'cost', 'mentee'), prio='1.0'),
+      body=HOME, faq=faqs('official', 'pieup_what', 'free', 'course', 'mlm', 'cost', 'mentee'), prio='1.0'),
  dict(path='/mentor/', title='가치멘토팀 소개 – 부업 멘토 1명이 아닌 전문 마케팅팀', crumb='가치멘토팀',
       desc='가치멘토팀은 퍼널·랜딩, 광고·SNS, 교육·상담 역할을 나눈 부업 전문 마케팅팀이에요. 본사 교육 위에 유료광고, 랜딩페이지, 잠재고객 육성을 더해요.',
       body=MENTOR, faq=faqs('hq', 'mentee', 'official'), prio='0.9'),
@@ -686,7 +720,7 @@ def render(p):
 <link rel="stylesheet" href="/assets/site.css?v={V}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Ccircle cx='13' cy='13' r='12' fill='%233182f6'/%3E%3C/svg%3E">
 </head>
-<body>
+<body class="{'home' if p['path'] == '/' else ''}">
 {gnb(p['path'])}
 <main>
 {body}
