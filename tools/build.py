@@ -17,7 +17,7 @@ REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
 NAVER_VERIFY = '4964edc75914bca8c649562c11ec01dbb58bbfb2'  # 네이버 서치어드바이저 HTML 태그 content 값
 GOOGLE_VERIFY = ''  # 구글은 DNS TXT로 확인 (필요 시 meta content 값)
-V = '20261210s'
+V = '20261211a'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -160,7 +160,7 @@ HOME = f'''
 <section class="sec"><div class="wrap">
   <div class="rv"><div class="label">Service</div><h2 class="h2">제품도, 글도, 영상도<br>원하는 방식으로 시작해요</h2></div>
   <div class="svc rail rv">
-    <a href="/pieup/">{photo("skincare", "흰색 화장품 병들이 놓인 욕실 선반")}<small>파이업 · 제품 크리에이터</small><h3 class="h3">써 보고 알리는 화장품 부업</h3><p>크리에이터 세트 365,000원. 화장품과 AI 프로그램 2종을 받고 바로 베이직 등급이 돼요.</p><span class="tlink">파이업 보기</span></a>
+    <a href="/pieup/"><div class="ph"><img src="https://pie-up.com/static/products/pick-33/card.jpg" alt="파이업 룰루뷰 홈케어 화장품 제품 모음" loading="lazy"></div><small>파이업 · 제품 크리에이터</small><h3 class="h3">써 보고 알리는 화장품 부업</h3><p>크리에이터 세트 365,000원. 화장품과 AI 프로그램 2종을 받고 바로 베이직 등급이 돼요.</p><span class="tlink">파이업 보기</span></a>
     <a href="/ddbu/">{photo("writing-sofa", "소파에서 노트북으로 글을 쓰는 여성")}<small>띄부띄부 · AI 원고</small><h3 class="h3">원하는 시간에 하는 글 일감</h3><p>AI 원고 도구로 업체 홍보글을 쓰고 검수해요. 일반회원 건당 4,000~18,000원.</p><span class="tlink">띄부띄부 보기</span></a>
     <a href="/reelfix/">{photo("video-cafe", "카페에서 휴대폰으로 세로 영상을 편집하는 남성")}<small>릴픽스 · AI 영상</small><h3 class="h3">대본만 넣으면 완성되는 영상</h3><p>숏폼 · 가로 영상을 AI로 만들고, 원하면 영상 일감까지 받아요.</p><span class="tlink">릴픽스 보기</span></a>
   </div>
@@ -370,6 +370,7 @@ PIEUP = f'''
       <h1 class="h1">써 보고 알리는<br>화장품 크리에이터, 파이업</h1>
       <p class="lead">룰루뷰 홈케어 화장품 공식 판매처이자 크리에이터 프로그램이에요. 크리에이터 세트 365,000원으로 화장품과 AI 프로그램 2종을 받고, 바로 베이직 등급이 돼요.</p>
       <div class="btns">{cta("pri lg")}<a class="btn sec lg" href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰 ↗</a></div>
+      <p class="lead" style="margin-top:20px">베이직 장려금(1인 누적 35만 원 한도)과 기여 장려금, 소개 적립으로 실제 부담이 거의 없는 구조예요. </p>
     </div>
     <div class="rv">{photo("skincare", "흰색 화장품 병들이 놓인 욕실 선반", eager=True)}</div>
   </div>
@@ -815,6 +816,8 @@ def render(p):
 </main>
 {footer()}
 <script src="/assets/site.js?v={V}" defer></script>
+<script>window.A2HS_CONF={{name:"가치멘토팀 파이업",short:"가치멘토팀",color:"#111111",t1:"가치",t2:"멘토팀"}}</script>
+<script src="/assets/a2hs.js?v={V}" defer></script>
 </body>
 </html>
 '''
