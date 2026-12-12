@@ -612,14 +612,14 @@ GUIDE = GUIDE_NEW + ''.join(
 
 # ───────────────────────── 페이지 목록 ─────────────────────────
 PAGES = [
- dict(path='/', title='가치멘토팀 | 가치부업 – 파이업 부업 · 띄부띄부 · 릴픽스, 한 명의 멘토가 아닌 전문 마케팅팀',
-      desc='가치부업 가치멘토팀과 파이업 부업, 띄부띄부 AI 원고 부업, 릴픽스 AI 영상 부업을 시작하세요. 재택부업 · 직장인 투잡 · 주부 부업으로 시작 비용, 수익 구조, 단계별 멘티 혜택을 정리했어요.',
+ dict(path='/', title='파이업 · 띄부띄부 · 릴픽스 부업 | 가치멘토팀 – 한 명의 멘토가 아닌 전문 마케팅팀',
+      desc='파이업 부업, 띄부띄부 AI 원고 부업, 릴픽스 AI 영상 부업을 가치멘토팀과 시작하세요. 파이업 · 띄부띄부 · 릴픽스의 시작 비용, 수익 구조, 단계별 멘티 혜택을 정리했어요.',
       body=HOME, faq=faqs('official', 'pieup_what', 'free', 'basic_only', 'course', 'mlm', 'cost', 'mentee'), prio='1.0'),
- dict(path='/mentor/', title='가치멘토팀 소개 – 가치부업 전문 마케팅팀, 부업 멘토 1명이 아닌 팀', crumb='가치멘토팀',
-      desc='가치멘토팀은 가치부업을 운영하는 가치창업가들의 부업 전문 마케팅팀으로, 퍼널·랜딩, 광고·SNS, 교육·상담 역할을 나눴어요. 본사 교육 위에 유료광고, 랜딩페이지, 잠재고객 육성을 더해요.',
+ dict(path='/mentor/', title='파이업 · 띄부띄부 · 릴픽스 가치멘토팀 소개 – 부업 멘토 1명이 아닌 전문 마케팅팀', crumb='가치멘토팀',
+      desc='가치멘토팀은 파이업 · 띄부띄부 · 릴픽스 부업을 돕는 가치창업가들의 부업 전문 마케팅팀으로, 퍼널·랜딩, 광고·SNS, 교육·상담 역할을 나눴어요. 본사 교육 위에 유료광고, 랜딩페이지, 잠재고객 육성을 더해요.',
       body=MENTOR, faq=faqs('hq', 'mentee', 'official'), prio='0.9'),
- dict(path='/benefit/', title='가치멘토팀 멘티 혜택 – 구매 단계별 베네핏 안내', crumb='멘티 혜택',
-      desc='웨비나 참여부터 베이직, 스타터, 10세트, 30세트, 통합 패키지까지 가치멘토팀 멘티가 받는 단계별 혜택을 정리했어요. 블로그 자동 포스팅, 전용 홈페이지, 퍼널 복제 세팅.',
+ dict(path='/benefit/', title='파이업 · 띄부띄부 · 릴픽스 멘티 혜택 – 구매 단계별 베네핏 안내', crumb='멘티 혜택',
+      desc='파이업 베이직 · 스타터 · 10세트 · 30세트부터 띄부띄부 · 릴픽스 통합 패키지까지 가치멘토팀 멘티가 받는 단계별 혜택을 정리했어요. 블로그 자동 포스팅, 전용 홈페이지, 퍼널 복제 세팅.',
       body=BENEFIT, faq=faqs('mentee', 'fee'), prio='0.9'),
  dict(path='/pieup/', title='파이업 부업 총정리 – 크리에이터 세트 · 수익 구조 · 등급', crumb='파이업',
       desc='파이업 크리에이터 세트 8종(365,000원), 4가지 수익 구조, 공헌장려금 계산법, 11단계 등급, 정산과 환불까지 공식 사이트 기준으로 정리했어요. 2026년 12월 기준.',
@@ -637,8 +637,8 @@ PAGES = [
       desc='파이업 다단계 여부, 가입비, 수익 보장, 세금, 제품 사용감, 띄부띄부·릴픽스 차이와 환불까지 자주 묻는 질문에 공식 자료 기준으로 답했어요.',
       hero=('파이업 · 띄부띄부 · 릴픽스<br>자주 묻는 질문', '다단계 여부, 비용, 수익, 세금, 제품 사용감, 환불까지 공식 자료 기준으로 답했어요.'),
       body='', faq=[F[k] for k in F], prio='0.8'),
- dict(path='/guide/', title='부업 가이드 – AI 부업 · 재택부업 · 직장인 투잡 · 파이업 · 띄부띄부 · 릴픽스', crumb='부업 가이드',
-      desc='AI 부업 종류, 재택부업 · 직장인 투잡 · 주부 부업 고르는 법, 다단계 구별법, 파이업 등급 · 비용, 띄부띄부 · 릴픽스 시작 방법까지 공식 자료 기준으로 정리했어요.',
+ dict(path='/guide/', title='파이업 · 띄부띄부 · 릴픽스 부업 가이드 – AI 부업 · 재택부업 · 직장인 투잡', crumb='부업 가이드',
+      desc='파이업 등급 · 비용, 띄부띄부 · 릴픽스 시작 방법부터 AI 부업 종류, 재택부업 · 직장인 투잡 · 주부 부업 고르는 법, 다단계 구별법까지 공식 자료 기준으로 정리했어요.',
       hero=('부업 가이드', 'AI 부업 · 재택부업부터 파이업 · 띄부띄부 · 릴픽스까지, 시작 전에 가장 많이 묻는 내용을 공식 자료 기준으로 정리했어요.'),
       body=GUIDE, faq=None, prio='0.8'),
 ]
@@ -723,15 +723,49 @@ def og_image(p):
     return SITE + '/assets/og/site-v4.jpg'  # 새 디자인 대표 썸네일(파일명을 바꿔 카톡 · 페이스북 캐시 우회). og.jpg 도 같은 그림.
 
 
+# 우선 키워드 (사용자 지시 2026-12-12: SEO · GEO 단어 중 파이업 · 띄부띄부 · 릴픽스 우선)
+CORE_KW = ['파이업', '띄부띄부', '릴픽스']
+PAGE_EXTRA = {
+    '/': ['파이업 부업', '띄부띄부 부업', '릴픽스 부업', '가치멘토팀', '가치부업', '재택부업', '직장인 투잡', '주부 부업'],
+    '/mentor/': ['파이업 멘토', '띄부띄부 멘토', '릴픽스 멘토', '가치멘토팀', '부업 마케팅팀'],
+    '/benefit/': ['파이업 혜택', '띄부띄부 혜택', '릴픽스 혜택', '멘티 혜택', '가치멘토팀'],
+    '/pieup/': ['파이업 부업', '파이업 크리에이터', '파이업 수익 구조', '파이업 등급', '공헌장려금'],
+    '/ddbu/': ['띄부띄부 부업', '띄어쓰기 부업', '띄부띄부 단가', 'AI 원고 부업'],
+    '/reelfix/': ['릴픽스 부업', '릴픽스 단가', 'AI 영상 부업', '숏폼 부업'],
+    '/bundle/': ['띄부띄부 릴픽스 통합 패키지', '소개 수익'],
+    '/faq/': ['파이업 다단계', '파이업 가입비', '띄부띄부 환불', '릴픽스 환불'],
+    '/guide/': ['파이업 부업', '띄부띄부 부업', '릴픽스 부업', 'AI 부업', '재택부업', '직장인 투잡'],
+}
+
+
+def page_core(p):
+    """페이지 글에 실제로 나오는 우선 키워드만, 페이지 주제 순서대로."""
+    text = p['title'] + ' ' + p['desc'] + ' ' + ' '.join((p.get('article') or {}).get('keywords') or [])
+    first = {'/pieup/': '파이업', '/ddbu/': '띄부띄부', '/reelfix/': '릴픽스'}.get(p['path'])
+    order = ([first] if first else []) + [k for k in CORE_KW if k != first]
+    hit = [k for k in order if k in text]
+    return hit or CORE_KW
+
+
+def page_keywords(p):
+    kws = page_core(p) + PAGE_EXTRA.get(p['path'], []) + list((p.get('article') or {}).get('keywords') or [])
+    out = []
+    for k in kws:
+        if k and k not in out:
+            out.append(k)
+    return out[:12]
+
+
 def jsonld(p):
     url = SITE + p['path']
     g = [
         {'@type': 'Organization', '@id': SITE + '/#org', 'name': BRAND, 'url': SITE + '/', 'logo': SITE + '/og.jpg',
          'description': '한 명의 멘토가 아닌 전문 마케팅팀. 파이업 · 띄부띄부 · 릴픽스 부업을 시작부터 고객 확보까지 함께 실행합니다. 파이업 공식 사이트가 아닙니다.',
          'parentOrganization': {'@type': 'Organization', 'name': '가치창업가들'},
+         'knowsAbout': CORE_KW + ['가치부업', 'AI 부업', '재택부업', '직장인 투잡', '주부 부업'],
          'contactPoint': {'@type': 'ContactPoint', 'contactType': 'customer support', 'url': KAKAO, 'availableLanguage': 'ko'}},
-        {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': BRAND, 'inLanguage': 'ko-KR', 'publisher': {'@id': SITE + '/#org'}},
-        {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': p['title'], 'description': p['desc'], 'isPartOf': {'@id': SITE + '/#site'}, 'inLanguage': 'ko-KR', 'dateModified': TODAY},
+        {'@type': 'WebSite', '@id': SITE + '/#site', 'url': SITE + '/', 'name': BRAND, 'alternateName': ['파이업 · 띄부띄부 · 릴픽스 가치멘토팀', '가치부업'], 'keywords': ', '.join(CORE_KW + ['가치부업', 'AI 부업']), 'inLanguage': 'ko-KR', 'publisher': {'@id': SITE + '/#org'}},
+        {'@type': 'WebPage', '@id': url + '#page', 'url': url, 'name': p['title'], 'description': p['desc'], 'isPartOf': {'@id': SITE + '/#site'}, 'inLanguage': 'ko-KR', 'dateModified': TODAY, 'keywords': ', '.join(page_keywords(p)), 'about': [{'@type': 'Thing', 'name': k} for k in page_core(p)]},
     ]
     if p['path'] != '/':
         items = [('가치멘토팀', '/')]
@@ -741,7 +775,7 @@ def jsonld(p):
         g.append({'@type': 'BreadcrumbList', 'itemListElement': [{'@type': 'ListItem', 'position': i + 1, 'name': n, 'item': SITE + h} for i, (n, h) in enumerate(items)]})
     if p.get('article'):
         g.append({'@type': 'Article', 'headline': p['title'], 'description': p['desc'], 'datePublished': p['article'].get('date', TODAY), 'dateModified': p['article'].get('date', TODAY),
-                  'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}, 'mainEntityOfPage': url, 'image': og_image(p), 'inLanguage': 'ko-KR'})
+                  'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}, 'mainEntityOfPage': url, 'image': og_image(p), 'inLanguage': 'ko-KR', 'keywords': ', '.join(page_keywords(p)), 'about': [{'@type': 'Thing', 'name': k} for k in page_core(p)]})
     if p.get('faq'):
         g.append({'@type': 'FAQPage', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(a)}} for q, a in p['faq']]})
     return json.dumps({'@context': 'https://schema.org', '@graph': g}, ensure_ascii=False)
@@ -791,7 +825,8 @@ def render(p):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- PIEUP-SEO:head -->
 <title>{t}</title>
-<meta name="description" content="{d}">{('<meta name="keywords" content="' + html.escape(', '.join(p['article']['keywords'])) + '">') if (p.get('article') or {}).get('keywords') else ''}
+<meta name="description" content="{d}">
+<meta name="keywords" content="{html.escape(', '.join(page_keywords(p)))}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="{BRAND}">
@@ -840,7 +875,8 @@ def build():
     with open(os.path.join(ROOT, 'sitemap.xml'), 'w', encoding='utf-8') as fp:
         fp.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>\n')
     lines = [f'# {BRAND} (pie-up.kr)', '',
-             f'> {BRAND}은 가치창업가들이 운영하는 부업 전문 마케팅팀입니다. 한 명의 멘토가 아닌 전문 마케팅팀이 파이업 · 띄부띄부 · 릴픽스 부업을 시작부터 고객 확보까지 함께 실행합니다.',
+             f'> 파이업 · 띄부띄부 · 릴픽스 부업 안내 사이트. {BRAND}은 가치창업가들이 운영하는 부업 전문 마케팅팀으로, 한 명의 멘토가 아닌 전문 마케팅팀이 파이업 · 띄부띄부 · 릴픽스 부업을 시작부터 고객 확보까지 함께 실행합니다.',
+             '> 핵심 주제: 파이업(화장품 크리에이터 부업), 띄부띄부(AI 원고 · 띄어쓰기 부업), 릴픽스(AI 영상 부업).',
              f'> {DISCLAIMER} 파이업 공식 사이트는 https://pie-up.com 이며, 파이업 · 띄부띄부 · 릴픽스는 주식회사 제이비엠파트너스의 서비스입니다.', '',
              '## 주요 페이지']
     lines += [f'- [{p["title"]}]({SITE}{p["path"]}): {p["desc"]}' for p in PAGES if not p.get('article')]
