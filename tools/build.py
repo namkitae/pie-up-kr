@@ -134,7 +134,7 @@ HOME = f'''
   <div class="cine-media">{hero_video()}<div class="cine-shade" aria-hidden="true"></div>
   <div class="wrap cine-in">
     <p class="cine-eye">Better Together · 가치멘토팀</p>
-    <h1 class="cine-h">부업, 이제<br>혼자 하지 마세요</h1>
+    <h1 class="cine-h">파이업 부업, 이제<br>혼자 하지 마세요</h1>
     <p class="cine-s">한 명의 멘토가 아닌 전문 마케팅팀이 광고부터 홈페이지, 고객 응대까지 함께 실행해요.</p>
     <div class="btns">{cta("pri lg")}<a class="btn line lg" href="/mentor/">가치멘토팀 소개</a></div>
   </div></div>
