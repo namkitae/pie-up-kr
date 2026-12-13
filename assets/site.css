@@ -461,3 +461,20 @@ a:hover .gimg img{transform:scale(1.03)}
   .rail>*,.glist>*{scroll-snap-align:start}
   .photos3.rail{grid-auto-columns:72%}
 }
+
+/* 2026-12-13 공식 교육센터 메뉴 추가로 상단 메뉴가 8개 → 좁은 PC 폭 보정 */
+@media(min-width:1101px) and (max-width:1340px){
+  .gnb>.wrap{grid-template-columns:auto 1fr auto}
+  .menu{justify-content:center;gap:0}
+  .menu a{font-size:15px;padding:18px 9px}
+  .menu a::after{left:9px;right:9px}
+  .sbtn span{display:none}
+  .sbtn{width:40px;padding:0;justify-content:center}
+}
+@media(min-width:961px) and (max-width:1100px){
+  .menu,.mega,.sbtn span{display:none}
+  .gnb>.wrap{grid-template-columns:1fr auto;gap:4px}
+  .sbtn{width:40px;padding:0;justify-content:center;background:transparent}
+  .burger{display:flex}
+  .tools{gap:4px}
+}
