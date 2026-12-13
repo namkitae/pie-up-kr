@@ -22,7 +22,7 @@ DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치�
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
        ('/reelfix/', '릴픽스'), ('/bundle/', '통합 패키지'), ('/guide/', '부업 가이드'),
-       ('/ddbu-edu/', '띄부띄부 공식 교육센터'), ('/reelfix-edu/', '릴픽스 공식 교육센터')]
+       ('/pieup-edu/', '파이업 공식 교육센터'), ('/ddbu-edu/', '띄부띄부 공식 교육센터'), ('/reelfix-edu/', '릴픽스 공식 교육센터')]
 
 CHAT = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.13 3 11c0 2.4 1.56 4.52 3.94 5.78l-.83 3.07c-.08.29.25.52.5.36l3.66-2.42c.57.07 1.14.11 1.73.11 4.97 0 9-3.13 9-7S16.97 4 12 4z"/></svg>')
 
@@ -614,11 +614,16 @@ GUIDE = GUIDE_NEW + ''.join(
 # ───────────────────────── 페이지 목록 ─────────────────────────
 # ───────────────────────── 공식 교육센터 (사용자 지시 2026-12-13, 본사 구두 허락 기준) ─────────────────────────
 # 로그인이 필요한 교육생 페이지는 따로 연결 예정 → EDU_LOGIN 에 주소를 넣으면 버튼이 활성화된다.
-EDU_LOGIN = {'ddbu': '', 'reelfix': ''}
+EDU_LOGIN = {'pieup': '', 'ddbu': '', 'reelfix': ''}
 
 
 def edu_body(kind):
-    if kind == 'ddbu':
+    if kind == 'pieup':
+        name, crumb, lead = '파이업', '파이업 공식 교육센터', '파이업 교육생이 크리에이터 세트로 시작해 제품 이해, 홍보 콘텐츠, 등급 성장까지 단계별로 배우는 곳이에요. 한 명의 멘토가 아닌 가치멘토팀 전문 마케팅팀이 함께해요.'
+        steps = [('크리에이터 세트로 시작', '베이직(1세트 365,000원)부터 시작하고, 크리에이터 신청은 선택이에요.'), ('수익 · 제품 이해', '세트 소개 · 링크 · 등급 · 기여 장려금 구조와 제품을 익혀요.'),
+                 ('홍보 콘텐츠 만들기', '블로그 · 인스타 등 내 채널에 제품 홍보 콘텐츠를 올려요.'), ('등급 성장', '직접 소개 실적이 쌓이면 베이직 → 스타터 → 아마추어로 올라가요.')]
+        more, guide = '/pieup/', '/guide/what-is-pieup/'
+    elif kind == 'ddbu':
         name, crumb, lead = '띄부띄부', '띄부띄부 공식 교육센터', '띄부띄부 교육생이 트레이닝부터 일감, 지정작가 과정까지 단계별로 배우는 곳이에요. 한 명의 멘토가 아닌 가치멘토팀 전문 마케팅팀이 함께해요.'
         steps = [('트레이닝', 'AI 원고 도구 사용법과 일감 기준을 익혀요.'), ('블로그 포트폴리오', '내 블로그에 원고를 쌓아 실력을 보여 줘요.'),
                  ('일감 선택 · 매주 정산', '원하는 만큼 일감을 골라 하고, 수행분은 매주 정산돼요.'), ('지정작가 승급', '승급하면 건당 단가가 올라가요.')]
@@ -657,6 +662,8 @@ def edu_body(kind):
 
 
 EDU_FAQ = {
+    'pieup': [('파이업 공식 교육센터는 누가 이용하나요?', '가치멘토팀과 함께 파이업을 시작한 교육생이 로그인해서 이용해요. 로그인 페이지는 준비 중이며, 지금은 카톡 상담으로 안내해요.'),
+              ('본사 교육과 무엇이 다른가요?', '본사 교육(베이직 1강 수익 · 2강 제품 · 3강 홍보)은 크리에이터 세트를 구매한 분께 본사가 제공해요. 교육센터는 그 위에 가치멘토팀이 실행 자료와 마케팅팀 지원을 더해요.')],
     'ddbu': [('띄부띄부 공식 교육센터는 누가 이용하나요?', '가치멘토팀과 함께 띄부띄부를 시작한 교육생이 로그인해서 이용해요. 로그인 페이지는 준비 중이며, 지금은 카톡 상담으로 안내해요.'),
              ('교육을 받으면 바로 일감을 할 수 있나요?', '트레이닝과 블로그 포트폴리오 단계를 거친 뒤 일감을 고를 수 있어요. 일감은 선택이고 수익은 보장되지 않아요. 루키 패키지는 용역 업무를 할 수 없어요.')],
     'reelfix': [('릴픽스 공식 교육센터는 누가 이용하나요?', '가치멘토팀과 함께 릴픽스를 시작한 교육생이 로그인해서 이용해요. 로그인 페이지는 준비 중이며, 지금은 카톡 상담으로 안내해요.'),
@@ -686,6 +693,9 @@ PAGES = [
  dict(path='/bundle/', title='띄부띄부 + 릴픽스 통합 패키지 549만 원과 소개 수익', crumb='통합 패키지',
       desc='띄부띄부 레전드프로와 릴픽스 MASTER PLUS를 함께 받는 본사 공식 통합 패키지(549만 원, 정가 898만 원)와 소개 수수료 기준, 꼭 확인할 조건을 정리했어요.',
       body=BUNDLE, faq=faqs('diff', 'ddbu_refund', 'reelfix_refund'), prio='0.8'),
+ dict(path='/pieup-edu/', title='파이업 공식 교육센터 – 크리에이터 세트 · 수익 구조 · 홍보 · 등급 과정', crumb='파이업 공식 교육센터',
+      desc='파이업 공식 교육센터는 가치멘토팀이 운영하는 파이업 교육생 학습 공간이에요. 크리에이터 세트 시작, 수익 구조와 제품 이해, 홍보 콘텐츠, 등급 성장까지 단계별 교육 과정을 안내해요.',
+      body=edu_body('pieup'), faq=EDU_FAQ['pieup'] + faqs('pieup_what', 'fee', 'pieup_refund'), prio='0.8'),
  dict(path='/ddbu-edu/', title='띄부띄부 공식 교육센터 – 트레이닝 · 일감 · 지정작가 과정', crumb='띄부띄부 공식 교육센터',
       desc='띄부띄부 공식 교육센터는 가치멘토팀이 운영하는 띄부띄부 교육생 학습 공간이에요. 트레이닝, 블로그 포트폴리오, 일감, 지정작가 승급까지 단계별 교육 과정을 안내해요.',
       body=edu_body('ddbu'), faq=EDU_FAQ['ddbu'] + faqs('ddbu_what', 'ddbu_refund'), prio='0.8'),
@@ -721,14 +731,14 @@ def gnb(path):
     # PC 상단 메뉴는 폭이 좁아 교육센터 2개를 '공식 교육센터' 하나로 묶고, 펼침 메뉴 · 모바일 메뉴 · 푸터에는 2개 이름을 모두 보여 준다.
     top = [x for x in NAV if not x[0].endswith('-edu/')]
     edu_cur = ' aria-current="page"' if path.endswith('-edu/') else ''
-    links = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in top) + f'<a href="/ddbu-edu/"{edu_cur}>공식 교육센터</a>'
+    links = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in top) + f'<a href="/pieup-edu/"{edu_cur}>공식 교육센터</a>'
     ext = (f'<a href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a>'
            '<a href="https://www.띄부띄부.com" target="_blank" rel="noopener">띄부띄부</a><a href="https://www.릴픽스.com" target="_blank" rel="noopener">릴픽스</a>')
     mega = (
         '<div><h4>가치멘토팀</h4><a href="/mentor/">가치멘토팀 소개</a><a href="/benefit/">멘티 혜택</a><a href="/faq/">자주 묻는 질문</a>'
         f'<a href="{KAKAO}" target="_blank" rel="noopener">카톡 상담하기</a></div>'
         '<div><h4>부업 시작하기</h4><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/bundle/">통합 패키지</a></div>'
-        '<div><h4>교육센터</h4><a href="/ddbu-edu/">띄부띄부 공식 교육센터</a><a href="/reelfix-edu/">릴픽스 공식 교육센터</a></div>'
+        '<div><h4>교육센터</h4><a href="/pieup-edu/">파이업 공식 교육센터</a><a href="/ddbu-edu/">띄부띄부 공식 교육센터</a><a href="/reelfix-edu/">릴픽스 공식 교육센터</a></div>'
         '<div><h4>부업 가이드</h4>' + ''.join(f'<a href="/guide/#g-{k}">{n}</a>' for k, n, _ in GROUPS) + '<a href="/guide/">전체 가이드</a></div>'
         f'<div><h4>공식 사이트</h4>{ext}</div>')
     dlinks = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in [('/', '홈')] + NAV + [('/faq/', '자주 묻는 질문')])
@@ -796,6 +806,7 @@ PAGE_EXTRA = {
     '/ddbu/': ['띄부띄부 부업', '띄어쓰기 부업', '띄부띄부 단가', 'AI 원고 부업'],
     '/reelfix/': ['릴픽스 부업', '릴픽스 단가', 'AI 영상 부업', '숏폼 부업'],
     '/bundle/': ['띄부띄부 릴픽스 통합 패키지', '소개 수익'],
+    '/pieup-edu/': ['파이업 공식 교육센터', '파이업 교육', '파이업 교육센터', '파이업 크리에이터 교육', '파이업 등급'],
     '/ddbu-edu/': ['띄부띄부 공식 교육센터', '띄부띄부 교육', '띄부띄부 교육센터', '띄부띄부 트레이닝', '띄부띄부 지정작가'],
     '/reelfix-edu/': ['릴픽스 공식 교육센터', '릴픽스 교육', '릴픽스 교육센터', '릴픽스 트레이닝', '릴픽스 편집자 등급'],
     '/faq/': ['파이업 다단계', '파이업 가입비', '띄부띄부 환불', '릴픽스 환불'],
@@ -806,7 +817,7 @@ PAGE_EXTRA = {
 def page_core(p):
     """페이지 글에 실제로 나오는 우선 키워드만, 페이지 주제 순서대로."""
     text = p['title'] + ' ' + p['desc'] + ' ' + ' '.join((p.get('article') or {}).get('keywords') or [])
-    first = {'/pieup/': '파이업', '/ddbu/': '띄부띄부', '/reelfix/': '릴픽스', '/ddbu-edu/': '띄부띄부', '/reelfix-edu/': '릴픽스'}.get(p['path'])
+    first = {'/pieup/': '파이업', '/ddbu/': '띄부띄부', '/reelfix/': '릴픽스', '/pieup-edu/': '파이업', '/ddbu-edu/': '띄부띄부', '/reelfix-edu/': '릴픽스'}.get(p['path'])
     order = ([first] if first else []) + [k for k in CORE_KW if k != first]
     hit = [k for k in order if k in text]
     return hit or CORE_KW
@@ -841,7 +852,7 @@ def jsonld(p):
     if p.get('article'):
         g.append({'@type': 'Article', 'headline': p['title'], 'description': p['desc'], 'datePublished': p['article'].get('date', TODAY), 'dateModified': p['article'].get('date', TODAY),
                   'author': {'@id': SITE + '/#org'}, 'publisher': {'@id': SITE + '/#org'}, 'mainEntityOfPage': url, 'image': og_image(p), 'inLanguage': 'ko-KR', 'keywords': ', '.join(page_keywords(p)), 'about': [{'@type': 'Thing', 'name': k} for k in page_core(p)]})
-    if p['path'] in ('/ddbu-edu/', '/reelfix-edu/'):
+    if p['path'] in ('/pieup-edu/', '/ddbu-edu/', '/reelfix-edu/'):
         nm = p.get('crumb')
         g.append({'@type': 'EducationalOrganization', '@id': url + '#edu', 'name': nm, 'url': url, 'description': p['desc'],
                   'parentOrganization': {'@id': SITE + '/#org'}, 'knowsAbout': page_keywords(p)[:6]})
