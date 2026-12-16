@@ -17,7 +17,7 @@ REF_PIEUP = 'https://pie-up.com/?ref=5KKFMDFC'
 TODAY = '2026-12-10'
 NAVER_VERIFY = '4964edc75914bca8c649562c11ec01dbb58bbfb2'  # 네이버 서치어드바이저 HTML 태그 content 값
 GOOGLE_VERIFY = ''  # 구글은 DNS TXT로 확인 (필요 시 meta content 값)
-V = '20261216a'
+V = '20261216b'
 DISCLAIMER = '본 사이트는 파이업 공식 사이트가 아니며, 가치멘토팀이 운영합니다.'
 
 NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup/', '파이업'), ('/ddbu/', '띄부띄부'),
@@ -293,12 +293,12 @@ BENEFIT = f'''
 <section class="hero"><div class="wrap">
   <div class="split">
     <div class="rv">
-      <h1 class="h1"><span id="bName">베이직</span>으로 시작하면<br>받는 혜택 <span class="hl"><span id="bCount">2</span>가지</span></h1>
+      <h1 class="h1"><span id="bName">베이직</span>으로 시작하면<br>받는 혜택 <span class="hl"><span id="bCount">1</span>가지</span></h1>
       <div class="seg" role="tablist" aria-label="구매 단계 선택" id="btiers">
-        <button role="tab" data-b="0">웨비나</button><button role="tab" data-b="1" class="on">베이직</button><button role="tab" data-b="2">스타터</button><button role="tab" data-b="3">10세트</button><button role="tab" data-b="4">30세트</button>
+        <button role="tab" data-b="1" class="on">베이직</button><button role="tab" data-b="2">스타터</button><button role="tab" data-b="3">10세트</button><button role="tab" data-b="4">30세트</button>
       </div>
-      <ul class="blist" id="bList"><li>블로그 자동 포스팅 프로그램</li><li class="prev">인스타그램 카드뉴스 자동 발행기</li></ul>
-      <p class="note">가치멘토팀 확정 기준(2026년 12월 16일). 파이업 본사 혜택과 별개로 가치멘토팀이 드리는 혜택이에요.</p>
+      <ul class="blist" id="bList"><li>블로그 자동 포스팅 프로그램</li></ul>
+      <p class="note">가치멘토팀 확정 기준(2026년 12월 16일). 파이업 본사 혜택이 아니라 가치멘토팀 멘티에게만 드리는 별도 혜택이에요.</p>
       <div class="btns mt32">{cta("pri lg")}</div>
     </div>
     <div class="rv">{photo("call-sofa", "소파에 앉아 웃으며 통화하는 여성", eager=True)}</div>
@@ -330,11 +330,10 @@ BENEFIT = f'''
     <div><h2 class="h2">단계별 혜택 전체</h2><p class="lead mt16">위 단계는 아래 단계 혜택을 모두 포함해요.</p></div>
   </div>
   <div class="tiers rv">
-    <div><div class="lv"><small>웨비나</small><b>참여자 전원</b><span>무료 설명회</span></div><ul><li>인스타그램 카드뉴스 자동 발행기 (웨비나 마지막에 제공)</li></ul></div>
     <div><div class="lv"><small>베이직</small><b>1세트</b><span>365,000원</span></div><ul><li>블로그 자동 포스팅 프로그램</li></ul></div>
     <div><div class="lv"><small>스타터</small><b>누적 3세트 이상</b><span>크리에이터 세트 + 스타터 세트 1,460,000원</span></div><ul><li>내 이름으로 여는 개인 쇼핑몰 (활동명 × pieup) <a href="https://shop.pie-up.kr/" target="_blank" rel="noopener">예시 보기 ↗</a></li><li>본사 공식 홈페이지와 신제품 · 품절 · 사용후기 1시간마다 자동 연동</li><li class="prev">신청 후 5영업일 안에 오픈 · 1년차 무상 · 2년차부터 연 11만 원(호스팅 · 도메인 · 기본 관리)</li></ul></div>
-    <div><div class="lv"><small>아마추어</small><b>10세트</b><span>상담 안내</span></div><ul><li>내 멘토 소개용 홈페이지 <a href="https://pie-up.kr/" target="_blank" rel="noopener">예시 보기 ↗</a> + 개인 쇼핑몰</li><li>멘토 홈페이지에 SEO · GEO 블로그 글을 마케팅팀이 매일 올려 관리</li><li>쇼츠 영상 생성 프로그램</li><li>가치멘토팀 AI 프로그램 12개월 이용</li><li class="prev">신청 후 5영업일 안에 오픈 · 1년차 무상 · 2년차부터 사이트마다 연 11만 원</li></ul></div>
-    <div class="top"><div class="lv"><small>라이징</small><b>30세트</b><span>1,095만 원</span></div><ul><li>마케팅 퍼널 복제 세팅: 지금 받고 있는 카톡 메시지 · 랜딩페이지 전체를 내 것으로 (가치멘토팀 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템 (가치멘토팀 기준 산정 가치 1,000만 원) + 1년 발송 비용 지원</li><li>가치멘토팀 AI 프로그램 12개월 이용</li><li class="prev">광고 집행비는 본인 부담</li></ul></div>
+    <div><div class="lv"><small>아마추어</small><b>10세트</b><span>상담 안내</span></div><ul><li>내 멘토 소개용 홈페이지 <a href="https://pie-up.kr/" target="_blank" rel="noopener">예시 보기 ↗</a> + 개인 쇼핑몰</li><li>멘토 홈페이지에 SEO · GEO 블로그 글을 마케팅팀이 매일 올려 관리</li><li class="prev">신청 후 5영업일 안에 오픈 · 1년차 무상 · 2년차부터 사이트마다 연 11만 원</li></ul></div>
+    <div class="top"><div class="lv"><small>라이징</small><b>30세트</b><span>1,095만 원</span></div><ul><li>마케팅 퍼널 복제 세팅: 지금 받고 있는 카톡 메시지 · 랜딩페이지 전체를 내 것으로 (가치멘토팀 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템 (가치멘토팀 기준 산정 가치 1,000만 원) + 1년 발송 비용 지원</li><li>가치멘토팀 오프라인 미팅권 1회</li><li class="prev">광고 집행비는 본인 부담</li></ul></div>
     <div><div class="lv"><small>통합 패키지</small><b>띄부띄부 + 릴픽스</b><span>549만 원 (본사 공식가)</span></div><ul><li>띄부띄부 · 릴픽스 전용 홈페이지</li><li>전문 마케팅팀의 사업 확장 지원</li><li>가치멘토팀 AI 프로그램 평생 이용</li></ul></div>
   </div>
   <p class="note">가치멘토팀 확정 기준(2026년 12월 16일). 혜택 내용은 이후 변경될 수 있으며, 변경 시 이 페이지에 먼저 반영해요. '상당' · '산정 가치' 금액은 가치멘토팀 자체 산정 기준이며 현금으로 지급하지 않아요. 쇼핑몰 · 멘토 홈페이지의 2년차 관리비(사이트마다 연 11만 원)에는 호스팅 · 도메인 · 기본 관리가 포함돼요.</p>
@@ -427,7 +426,7 @@ PIEUP = f'''
   <div class="prices rv">
     <div class="price"><h4>베이직 1세트</h4><div class="p">365,000원</div><ul><li>크리에이터가 되는 기본 1세트</li><li>제품 + AI 프로그램 2종</li><li>월 30,417원 × 12개월</li><li>블로그 자동 포스팅 (가치멘토팀)</li></ul><a class="btn sec" href="https://pie-up.com/p/pack-basic?ref=5KKFMDFC" target="_blank" rel="noopener">베이직으로 시작 ↗</a></div>
     <div class="price best"><span class="tag">추천</span><h4>스타터 (베이직 + 스타터 세트)</h4><div class="p">1,460,000원</div><ul><li>크리에이터 세트 365,000원 (1세트)</li><li>+ 크리에이터 승인 후 스타터 세트 1,095,000원 (실적 3.3세트)</li><li>합계 실적 4.3세트 → 스타터 등급 (풀 2개)</li><li>월 121,667원 × 12개월</li><li>내 이름 개인 쇼핑몰 (가치멘토팀)</li></ul><a class="btn pri" href="https://pie-up.com/p/starter-set?ref=5KKFMDFC" target="_blank" rel="noopener">스타터 세트 보기 ↗</a></div>
-    <div class="price"><h4>라이징 30세트</h4><div class="p">1,095만 원</div><ul class="perk"><li class="perk-h"><b>가치멘토팀 혜택</b></li><li>마케팅 퍼널 복제 세팅: 지금 받고 있는 카톡 메시지 · 랜딩페이지 전체를 내 이름 · 내 링크로 (가치멘토팀 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템 (가치멘토팀 기준 산정 가치 1,000만 원) + 1년 발송 비용 지원</li><li>가치멘토팀 AI 프로그램 12개월 이용</li><li>아래 단계 혜택 모두 포함: 블로그 자동 포스팅 · 개인 쇼핑몰 · 멘토 소개용 홈페이지 · 쇼츠 영상 생성 프로그램</li><li>월 912,500원 × 12개월</li><li>광고 집행비는 본인 부담</li></ul>{cta("sec", "상담으로 시작")}</div>
+    <div class="price"><h4>라이징 30세트</h4><div class="p">1,095만 원</div><ul class="perk"><li class="perk-h"><b>가치멘토팀 혜택</b></li><li>마케팅 퍼널 복제 세팅: 지금 받고 있는 카톡 메시지 · 랜딩페이지 전체를 내 이름 · 내 링크로 (가치멘토팀 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템 (가치멘토팀 기준 산정 가치 1,000만 원) + 1년 발송 비용 지원</li><li>가치멘토팀 오프라인 미팅권 1회</li><li>아래 단계 혜택 모두 포함: 블로그 자동 포스팅 · 개인 쇼핑몰 · 멘토 소개용 홈페이지</li><li>월 912,500원 × 12개월</li><li>광고 집행비는 본인 부담</li></ul>{cta("sec", "상담으로 시작")}</div>
   </div>
   <p class="note">구매 버튼은 파이업 공식몰(pie-up.com)로 연결돼요. 스타터 세트는 크리에이터로 승인된 분만 살 수 있는 재구매 패키지라, 먼저 크리에이터 세트(1세트)를 구매해 크리에이터가 된 뒤 추가로 구매해요(공식몰 기준, 2026년 12월 10일 확인). 할부 금액은 무이자 할부 가정 단순 계산이며 카드사별 조건이 달라요. 10 · 30세트는 구매한 제품을 모두 홍보 인증해야 실적이 되고, 1회 100만 원 이상 구매 시 사용 목적 소명이 필요해요. 월 구매 한도 2,000만 원. 단계별 혜택은 <a href="/benefit/">멘티 혜택</a>에서 확인하세요.</p>
 </div></section>
