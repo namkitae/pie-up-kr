@@ -101,7 +101,7 @@
       ['블로그 자동 포스팅 프로그램'],
       ['내 이름 개인 쇼핑몰 (공식 홈페이지 1시간마다 자동 연동)'],
       ['내 멘토 소개용 홈페이지 (매일 SEO · GEO 블로그 글 관리)'],
-      ['마케팅 퍼널 복제 세팅', '자동 메시지 시스템 + 1년 발송 비용 지원', '가치멘토팀 오프라인 미팅권 1회']
+      ['내 이름의 마케팅 퍼널 설계 · 세팅', '자동 메시지 시스템 + 1년 발송 비용 지원']
     ];
     var NAME = ['', '베이직', '스타터', '10세트', '30세트'];
     var list = document.getElementById('bList'), cnt = document.getElementById('bCount'), nm = document.getElementById('bName');
