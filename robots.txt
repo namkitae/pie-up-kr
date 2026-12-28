@@ -27,3 +27,4 @@ User-agent: Bingbot
 Allow: /
 
 Sitemap: https://pie-up.kr/sitemap.xml
+Sitemap: https://pie-up.kr/modu/sitemap.xml
