@@ -50,6 +50,7 @@
 
     let isProcessing = false;
     let sdkReady = false;
+    let lastHref = '';   // 방금 누른 버튼의 원래 주소(채널 채팅)
 
     if (!window.Kakao) {
         const sc = document.createElement('script');
@@ -124,7 +125,11 @@
             await Kakao.Auth.login({
                 scope: 'name,phone_number,account_email',
                 success: processAfterLogin,
-                fail: (err) => { console.error('로그인 실패:',err); isProcessing=false; restoreButtons(); }
+                fail: (err) => {
+                    console.error('로그인 실패:',err); isProcessing=false; restoreButtons();
+                    // 카카오 개발자센터에 이 도메인이 등록돼 있지 않으면(KOE009 등 설정 오류) 버튼이 먹통이 되지 않게 채널 채팅으로 연결
+                    if (err && (err.error === 'misconfigured' || /^KOE0/.test(err.error_code||'')) && lastHref) window.location.assign(lastHref);
+                }
             });
         } catch(e){
             if (Kakao.Auth.getAccessToken()) processAfterLogin();
@@ -159,6 +164,7 @@
         if (!a) return;
         if (!sdkReady || !window.Kakao || !Kakao.Auth || typeof Kakao.Auth.login !== 'function') return;   // SDK를 못 불러왔으면 원래대로 채널 채팅 열기
         e.preventDefault();
+        lastHref = a.href;
         handleKakaoLogin();
     }, true);
     // 완료페이지에서 뒤로가기로 돌아왔을 때 버튼이 '이동중...'으로 잠겨 있지 않게 복구
