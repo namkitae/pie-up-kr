@@ -935,7 +935,7 @@ def render(p):
 </main>
 {footer()}
 <script src="/assets/site.js?v={V}" defer></script>
-<script src="/assets/kakao-apply.js?v=20261228d" defer></script>
+<script src="/assets/kakao-apply.js?v=20261228e" defer></script>
 <script>window.A2HS_CONF={{name:"가치부업",short:"가치부업",color:"#ec4c8a",t1:"가치부업",icon:"https://pie-up.kr/assets/icon/gachi-180.png",sw:"/sw.js"}}</script>
 <script src="/assets/a2hs.js?v={V}" defer></script>
 </body>
