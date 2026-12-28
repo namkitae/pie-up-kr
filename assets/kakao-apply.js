@@ -52,16 +52,31 @@
     let sdkReady = false;
     let lastHref = '';   // 방금 누른 버튼의 원래 주소(채널 채팅)
 
+    // ---- 점검 모드: 주소 끝에 ?kkdebug=1 을 붙여 열면, 버튼을 눌렀을 때 무슨 일이 일어났는지 화면 아래에 적어 준다 ----
+    const DEBUG = /[?&]kkdebug=1/.test(location.search);
+    function dbg(msg){
+        if (!DEBUG) return;
+        let box = document.getElementById('kk-debug');
+        if (!box) {
+            box = document.createElement('div'); box.id = 'kk-debug';
+            box.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:2147483647;background:#111;color:#fff;font:14px/1.5 monospace;padding:10px 14px;max-height:45vh;overflow:auto;white-space:pre-wrap;word-break:break-all';
+            (document.body || document.documentElement).appendChild(box);
+        }
+        box.textContent += new Date().toTimeString().slice(0,8) + ' ' + msg + '\n';
+    }
+    dbg('[점검 모드] ' + location.host + ' · ' + navigator.userAgent);
+
     if (!window.Kakao) {
         const sc = document.createElement('script');
         // 이 모듈은 Kakao.Auth.login(팝업 로그인)을 쓰는데, SDK 2.x에는 그 기능이 없어 1.x를 불러온다
         sc.src = 'https://developers.kakao.com/sdk/js/kakao.min.js';
-        sc.onload = () => { Kakao.init(APP_KEY); sdkReady = true; };
-        sc.onerror = () => console.error('카카오 SDK 로드 실패');
+        sc.onload = () => { Kakao.init(APP_KEY); sdkReady = true; dbg('카카오 SDK 준비됨 (버전 ' + Kakao.VERSION + ', 로그인 기능 ' + typeof (Kakao.Auth && Kakao.Auth.login) + ')'); };
+        sc.onerror = () => { console.error('카카오 SDK 로드 실패'); dbg('카카오 SDK를 불러오지 못함 (차단 또는 네트워크) → 버튼은 채널 채팅으로 연결됨'); };
         document.head.appendChild(sc);
     } else {
         if (!Kakao.isInitialized()) Kakao.init(APP_KEY);
         sdkReady = true;
+        dbg('페이지에 이미 있던 카카오 SDK 사용 (버전 ' + Kakao.VERSION + ', 로그인 기능 ' + typeof (Kakao.Auth && Kakao.Auth.login) + ')');
     }
 
     // ---- 버튼 글자 찾기 (사이트마다 버튼 구조가 달라서) ----
@@ -127,17 +142,21 @@
                 success: processAfterLogin,
                 fail: (err) => {
                     console.error('로그인 실패:',err); isProcessing=false; restoreButtons();
+                    dbg('카카오 로그인 실패: ' + JSON.stringify(err));
+                    if (DEBUG) return;   // 점검 모드에서는 채널 채팅으로 넘기지 않고 화면에 이유만 표시
                     // 카카오 개발자센터에 이 도메인이 등록돼 있지 않으면(KOE009 등 설정 오류) 버튼이 먹통이 되지 않게 채널 채팅으로 연결
                     if (err && (err.error === 'misconfigured' || /^KOE0/.test(err.error_code||'')) && lastHref) window.location.assign(lastHref);
                 }
             });
         } catch(e){
+            dbg('로그인 호출 중 오류: ' + (e && e.message));
             if (Kakao.Auth.getAccessToken()) processAfterLogin();
             else { isProcessing=false; restoreButtons(); }
         }
     }
     async function processAfterLogin(){
         try {
+            dbg('카카오 로그인 성공 → 신청 정보 전송 후 완료 페이지로 이동');
             const r = await Kakao.API.request({ url:'/v2/user/me' });
             const u = {
                 id: r.id,
@@ -154,6 +173,7 @@
             window.location.assign(COMPLETE_PAGE_URL);
         } catch(e){
             console.error('처리 오류:',e);
+            dbg('로그인 뒤 처리 오류: ' + (e && (e.message || JSON.stringify(e))));
             isProcessing = false; restoreButtons();
         }
     }
@@ -162,7 +182,12 @@
     document.addEventListener('click', function(e){
         const a = e.target && e.target.closest && e.target.closest(BTN_SELECTOR);
         if (!a) return;
-        if (!sdkReady || !window.Kakao || !Kakao.Auth || typeof Kakao.Auth.login !== 'function') return;   // SDK를 못 불러왔으면 원래대로 채널 채팅 열기
+        if (!sdkReady || !window.Kakao || !Kakao.Auth || typeof Kakao.Auth.login !== 'function') {
+            // SDK를 못 불러왔으면 원래대로 채널 채팅 열기
+            if (DEBUG) { e.preventDefault(); dbg('버튼 누름 → 카카오 SDK가 준비되지 않아 채널 채팅으로 연결되는 상태 (sdkReady=' + sdkReady + ', Kakao=' + typeof window.Kakao + ')'); }
+            return;
+        }
+        dbg('버튼 누름 → 카카오 로그인 창 여는 중');
         e.preventDefault();
         lastHref = a.href;
         handleKakaoLogin();
