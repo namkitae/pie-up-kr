@@ -1,0 +1,166 @@
+/* ═══════════════════════════════════════════════════════════
+  가치부업 신청 모듈 (카카오싱크) — pie-up.kr
+  카톡 버튼 → 카카오 인증 → 신청 데이터 전송 → 같은 창에서 파이업 전자책 제안 페이지로 이동
+  · 이 사이트의 카카오톡 채널 채팅 링크(pf.kakao.com/_ysTeX/chat) 버튼 전부에 적용
+  · 버튼 모양은 사이트 원래 디자인 그대로, 동작만 이 모듈이 처리
+  · 카카오 개발자센터 > 플랫폼 > Web 에 이 도메인 등록 필수
+  · 카카오 SDK를 불러오지 못하면 원래대로 채널 채팅 창이 열림
+═══════════════════════════════════════════════════════════ */
+(function() {
+    if (window.__kakaoApplyLoaded) return; window.__kakaoApplyLoaded = true;
+
+    // ===== 신청 설정 =====
+    const GOOGLE_SHEET_URL = 'https://script.google.com/macros/s/AKfycbw-ljqZ2dQpaiAMwbOqQcbpt5Fg8Nm9l9KFFnHc_AuwsO0V3efuGiNh4TQG9QZ-vA9a/exec';
+    const USE_GOOGLE_SHEET = true;
+    const UTM_SOURCE = 'pie-up.kr';                        // ★ 유입경로: 사이트 도메인
+    const COMPLETE_PAGE_URL = 'https://leadgeny.kr/i/FIT';   // 파이업 전자책 제안 페이지 공개 주소
+
+    // ===== 리드젠 저장소 설정 - 필요한 것만 활성화하세요! =====
+    const LEADGEN_CONFIGS = [
+        {
+            enabled: true,  // 1) 부업 카씽 메인저장소 (필수 - 변경 금지)
+            seq: '4e7a6b334e7a513d',
+            isMain: true   // 채널 추가 여부 판단용 (메인 DB 전용)
+        },
+        {
+            enabled: true,  // 2) 부업F0_유입통합
+            seq: '4e7a6b334e7a4d3d',
+            isMain: false
+        },
+        {
+            enabled: false, // 3) 육성+퍼널 — seq 입력 후 true로 변경
+            seq: '',
+            isMain: false
+        },
+        {
+            enabled: false, // 4) 퍼널 — seq 입력 후 true로 변경
+            seq: '',
+            isMain: false
+        },
+        {
+            enabled: false, // 5) 광고관리 — seq 입력 후 true로 변경
+            seq: '',
+            isMain: false
+        }
+    ];
+
+    // ===== 아래는 수정하지 마세요 =====
+    const APP_KEY = '5deac49d52b2a0a134a3f6b60eedf97a';
+    const BTN_SELECTOR = 'a[href*="pf.kakao.com/_ysTeX/chat"]';   // 이 사이트의 카톡 버튼 전부
+
+    let isProcessing = false;
+    let sdkReady = false;
+
+    if (!window.Kakao) {
+        const sc = document.createElement('script');
+        // 이 모듈은 Kakao.Auth.login(팝업 로그인)을 쓰는데, SDK 2.x에는 그 기능이 없어 1.x를 불러온다
+        sc.src = 'https://developers.kakao.com/sdk/js/kakao.min.js';
+        sc.onload = () => { Kakao.init(APP_KEY); sdkReady = true; };
+        sc.onerror = () => console.error('카카오 SDK 로드 실패');
+        document.head.appendChild(sc);
+    } else {
+        if (!Kakao.isInitialized()) Kakao.init(APP_KEY);
+        sdkReady = true;
+    }
+
+    // ---- 버튼 글자 찾기 (사이트마다 버튼 구조가 달라서) ----
+    function labelNode(a){
+        const el = a.querySelector('.kakao-btn-text, #kakaoFixedBtnText');
+        if (el) return el;
+        const spans = a.querySelectorAll('span');
+        for (let i = spans.length - 1; i >= 0; i--) { if (!spans[i].children.length && spans[i].textContent.trim()) return spans[i]; }
+        for (let i = a.childNodes.length - 1; i >= 0; i--) { const n = a.childNodes[i]; if (n.nodeType === 3 && n.nodeValue.trim()) return n; }
+        return null;
+    }
+    function setLabels(text){
+        document.querySelectorAll(BTN_SELECTOR).forEach(a => {
+            const n = labelNode(a); if (!n) return;
+            if (a.__kkOrig === undefined) a.__kkOrig = n.textContent;
+            n.textContent = text === null ? a.__kkOrig : text;
+        });
+    }
+    function disableButtons(){
+        document.documentElement.classList.add('kk-busy'); setLabels('신청중...');
+    }
+    function restoreButtons(){
+        document.documentElement.classList.remove('kk-busy'); setLabels(null);
+    }
+    const st = document.createElement('style');
+    st.textContent = 'html.kk-busy ' + BTN_SELECTOR + '{pointer-events:none;opacity:.6}';
+    document.head.appendChild(st);
+
+    function saveToGoogleSheet(u, consultType){
+        if(!USE_GOOGLE_SHEET) return;
+        try{
+            const params = new URLSearchParams({
+                name: u.name||'', phone: u.phone||'', email: u.email||'',
+                kakaoId: String(u.id)||'', source: UTM_SOURCE||'', interest: consultType||'',
+                ua: navigator.userAgent||''   // 시트 I열(디바이스) 기록용
+            }).toString();
+            const url = GOOGLE_SHEET_URL + '?' + params;
+            // keepalive: 완료페이지로 바로 이동해도 전송이 끊기지 않게 함
+            try { fetch(url, { mode:'no-cors', keepalive:true }).catch(() => { new Image().src = url; }); }
+            catch(_) { new Image().src = url; }
+        }catch(e){ console.error('구글 시트 오류:',e); }
+    }
+    function sendToLeadgen(u, consultType){
+        LEADGEN_CONFIGS.filter(c => c.enabled && c.seq).forEach((cfg, i) => {
+            const fd = new FormData();
+            fd.append('seq', cfg.seq);
+            fd.append('nm', u.name);
+            fd.append('hp', u.phone);
+            fd.append('em', u.email);
+            fd.append('v_birth', String(u.id));
+            fd.append('etc', consultType||'');
+            fd.append('result_url', COMPLETE_PAGE_URL);
+            fetch('https://leadgeny.kr/check/', { method:'POST', body:fd, keepalive:true })   // 페이지 이동 중에도 전송 유지
+              .catch(e => console.error('리드젠 오류 (그룹 '+(i+1)+'):', e));
+        });
+    }
+    async function handleKakaoLogin(){
+        if (isProcessing) return;
+        isProcessing = true; disableButtons();
+        try {
+            await Kakao.Auth.login({
+                scope: 'name,phone_number,account_email',
+                success: processAfterLogin,
+                fail: (err) => { console.error('로그인 실패:',err); isProcessing=false; restoreButtons(); }
+            });
+        } catch(e){
+            if (Kakao.Auth.getAccessToken()) processAfterLogin();
+            else { isProcessing=false; restoreButtons(); }
+        }
+    }
+    async function processAfterLogin(){
+        try {
+            const r = await Kakao.API.request({ url:'/v2/user/me' });
+            const u = {
+                id: r.id,
+                name: r.kakao_account?.name || '',
+                phone: r.kakao_account?.phone_number || '',
+                email: r.kakao_account?.email || ''
+            };
+            if (u.phone.startsWith('+82 ')) u.phone = '0' + u.phone.substring(4);
+            // 상담 유형은 비워 두고 기존 저장소에 신청 정보를 전송합니다.
+            saveToGoogleSheet(u, '');
+            sendToLeadgen(u, '');
+
+            setLabels('이동중...');
+            window.location.assign(COMPLETE_PAGE_URL);
+        } catch(e){
+            console.error('처리 오류:',e);
+            isProcessing = false; restoreButtons();
+        }
+    }
+
+    // 카톡 버튼 클릭 → 신청 처리 (나중에 추가되는 버튼에도 적용되도록 문서 전체에서 받음)
+    document.addEventListener('click', function(e){
+        const a = e.target && e.target.closest && e.target.closest(BTN_SELECTOR);
+        if (!a) return;
+        if (!sdkReady || !window.Kakao || !Kakao.Auth || typeof Kakao.Auth.login !== 'function') return;   // SDK를 못 불러왔으면 원래대로 채널 채팅 열기
+        e.preventDefault();
+        handleKakaoLogin();
+    }, true);
+    // 완료페이지에서 뒤로가기로 돌아왔을 때 버튼이 '이동중...'으로 잠겨 있지 않게 복구
+    window.addEventListener('pageshow', e => { if (e.persisted) { isProcessing = false; restoreButtons(); } });
+})();

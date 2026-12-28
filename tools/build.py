@@ -27,7 +27,7 @@ NAV = [('/mentor/', '가치멘토팀'), ('/benefit/', '멘티 혜택'), ('/pieup
 CHAT = ('<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 4C7.03 4 3 7.13 3 11c0 2.4 1.56 4.52 3.94 5.78l-.83 3.07c-.08.29.25.52.5.36l3.66-2.42c.57.07 1.14.11 1.73.11 4.97 0 9-3.13 9-7S16.97 4 12 4z"/></svg>')
 
 
-def cta(cls='pri', label='카톡 상담하기'):
+def cta(cls='pri', label='카톡으로 정보 신청하기'):
     return f'<a class="btn {cls} kakao" href="{KAKAO}" target="_blank" rel="noopener">{CHAT}<span>{label}</span></a>'
 
 
@@ -426,7 +426,7 @@ PIEUP = f'''
   <div class="prices rv">
     <div class="price"><h4>베이직 1세트</h4><div class="p">365,000원</div><ul><li>크리에이터가 되는 기본 1세트</li><li>제품 + AI 프로그램 2종</li><li>월 30,417원 × 12개월</li><li>블로그 자동 포스팅 (가치멘토팀)</li></ul><a class="btn sec" href="https://pie-up.com/p/pack-basic?ref=5KKFMDFC" target="_blank" rel="noopener">베이직으로 시작 ↗</a></div>
     <div class="price best"><span class="tag">추천</span><h4>스타터 (베이직 + 스타터 세트)</h4><div class="p">1,460,000원</div><ul><li>크리에이터 세트 365,000원 (1세트)</li><li>+ 크리에이터 승인 후 스타터 세트 1,095,000원 (실적 3.3세트)</li><li>합계 실적 4.3세트 → 스타터 등급 (풀 2개)</li><li>월 121,667원 × 12개월</li><li>내 이름 개인 쇼핑몰 (가치멘토팀)</li></ul><a class="btn pri" href="https://pie-up.com/p/starter-set?ref=5KKFMDFC" target="_blank" rel="noopener">스타터 세트 보기 ↗</a></div>
-    <div class="price"><h4>라이징 30세트</h4><div class="p">1,095만 원</div><ul class="perk"><li class="perk-h"><b>가치멘토팀 혜택</b></li><li>내 이름의 마케팅 퍼널 설계 · 세팅: 고객이 나를 잊지 않고 꾸준히 육성되는 과정을 내 타깃에 맞춰 설계 (가치멘토팀 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템 (가치멘토팀 기준 산정 가치 1,000만 원) + 1년 발송 비용 지원</li><li>아래 단계 혜택 모두 포함: 블로그 자동 포스팅 · 개인 쇼핑몰 · 멘토 소개용 홈페이지</li><li>월 912,500원 × 12개월</li><li>광고 집행비는 본인 부담</li></ul>{cta("sec", "상담으로 시작")}</div>
+    <div class="price"><h4>라이징 30세트</h4><div class="p">1,095만 원</div><ul class="perk"><li class="perk-h"><b>가치멘토팀 혜택</b></li><li>내 이름의 마케팅 퍼널 설계 · 세팅: 고객이 나를 잊지 않고 꾸준히 육성되는 과정을 내 타깃에 맞춰 설계 (가치멘토팀 기준 산정 가치 6,000만 원)</li><li>자동 메시지 시스템 (가치멘토팀 기준 산정 가치 1,000만 원) + 1년 발송 비용 지원</li><li>아래 단계 혜택 모두 포함: 블로그 자동 포스팅 · 개인 쇼핑몰 · 멘토 소개용 홈페이지</li><li>월 912,500원 × 12개월</li><li>광고 집행비는 본인 부담</li></ul>{cta("sec", "카톡으로 정보 신청하기")}</div>
   </div>
   <p class="note">구매 버튼은 파이업 공식몰(pie-up.com)로 연결돼요. 스타터 세트는 크리에이터로 승인된 분만 살 수 있는 재구매 패키지라, 먼저 크리에이터 세트(1세트)를 구매해 크리에이터가 된 뒤 추가로 구매해요(공식몰 기준, 2026년 12월 10일 확인). 할부 금액은 무이자 할부 가정 단순 계산이며 카드사별 조건이 달라요. 10 · 30세트는 구매한 제품을 모두 홍보 인증해야 실적이 되고, 1회 100만 원 이상 구매 시 사용 목적 소명이 필요해요. 월 구매 한도 2,000만 원. 단계별 혜택은 <a href="/benefit/">멘티 혜택</a>에서 확인하세요.</p>
 </div></section>
@@ -735,7 +735,7 @@ def gnb(path):
            '<a href="https://www.띄부띄부.com" target="_blank" rel="noopener">띄부띄부</a><a href="https://www.릴픽스.com" target="_blank" rel="noopener">릴픽스</a>')
     mega = (
         '<div><h4>가치멘토팀</h4><a href="/mentor/">가치멘토팀 소개</a><a href="/benefit/">멘티 혜택</a><a href="/faq/">자주 묻는 질문</a>'
-        f'<a href="{KAKAO}" target="_blank" rel="noopener">카톡 상담하기</a></div>'
+        f'<a href="{KAKAO}" target="_blank" rel="noopener">카톡으로 정보 신청하기</a></div>'
         '<div><h4>부업 시작하기</h4><a href="/pieup/">파이업</a><a href="/ddbu/">띄부띄부</a><a href="/reelfix/">릴픽스</a><a href="/bundle/">통합 패키지</a></div>'
         '<div><h4>교육센터</h4><a href="/pieup-edu/">파이업 공식 교육센터</a><a href="/ddbu-edu/">띄부띄부 공식 교육센터</a><a href="/reelfix-edu/">릴픽스 공식 교육센터</a></div>'
         '<div><h4>부업 가이드</h4>' + ''.join(f'<a href="/guide/#g-{k}">{n}</a>' for k, n, _ in GROUPS) + '<a href="/guide/">전체 가이드</a></div>'
@@ -743,7 +743,7 @@ def gnb(path):
     dlinks = ''.join(f'<a href="{h}"{cur(h)}>{t}</a>' for h, t in [('/', '홈')] + NAV + [('/faq/', '자주 묻는 질문')])
     chips = ''.join(f'<button type="button">{w}</button>' for w in POPULAR)
     return (f'<div class="util"><div class="wrap"><span>Better Together · {BRAND}</span><nav aria-label="빠른 링크"><a href="/faq/">자주 묻는 질문</a>'
-            f'<a href="/guide/">부업 가이드</a><a href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a><a href="{KAKAO}" target="_blank" rel="noopener">카톡 상담하기</a></nav></div></div>'
+            f'<a href="/guide/">부업 가이드</a><a href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a><a href="{KAKAO}" target="_blank" rel="noopener">카톡으로 정보 신청하기</a></nav></div></div>'
             f'<header class="gnb"><div class="wrap"><a class="brand" href="/" aria-label="{BRAND} 홈">{LOGO}{BRAND}</a>'
             f'<nav class="menu" aria-label="주 메뉴">{links}</nav><div class="tools">'
             f'<button class="sbtn" type="button" aria-label="부업 가이드 검색" aria-controls="search">{SEARCH_SVG}<span>검색</span></button>{cta("pri sm")}'
@@ -776,7 +776,7 @@ def footer():
     {col("바로가기", ''.join(f'<a href="{h}">{t}</a>' for h, t in NAV) + '<a href="/faq/">자주 묻는 질문</a>')}
     {col("부업 가이드", ''.join(f'<a href="/guide/{a["slug"]}/">{a["tag"]}</a>' for a in ARTICLES if a['slug'] in FOOT_GUIDES) + '<a href="/guide/">전체 가이드</a>')}
     {col("공식 사이트", f'<a href="{REF_PIEUP}" target="_blank" rel="noopener">파이업 공식몰</a><a href="https://www.띄부띄부.com" target="_blank" rel="noopener">띄부띄부</a><a href="https://www.릴픽스.com" target="_blank" rel="noopener">릴픽스</a>')}
-    <div class="fside"><a href="{KAKAO}" target="_blank" rel="noopener">{CHAT}카톡 상담하기</a></div>
+    <div class="fside"><a href="{KAKAO}" target="_blank" rel="noopener">{CHAT}카톡으로 정보 신청하기</a></div>
   </div>
   <div class="legal">
     <p class="copy">© 2026 {BRAND}</p>
@@ -935,6 +935,7 @@ def render(p):
 </main>
 {footer()}
 <script src="/assets/site.js?v={V}" defer></script>
+<script src="/assets/kakao-apply.js?v=20261228a" defer></script>
 <script>window.A2HS_CONF={{name:"가치부업",short:"가치부업",color:"#ec4c8a",t1:"가치부업",icon:"https://pie-up.kr/assets/icon/gachi-180.png",sw:"/sw.js"}}</script>
 <script src="/assets/a2hs.js?v={V}" defer></script>
 </body>
