@@ -139,6 +139,9 @@
         try {
             await Kakao.Auth.login({
                 scope: 'name,phone_number,account_email',
+                // 휴대폰에서 SDK 1.x는 기본으로 카카오톡 앱을 직접 띄우는 옛 방식(intent)을 쓰는데, 이 경로에서 신청이 이어지지 않아
+                // PC와 같은 카카오 로그인 창(웹)으로 통일한다. 로그인 창 안에서 '카카오톡으로 로그인'은 그대로 쓸 수 있다.
+                throughTalk: false,
                 success: processAfterLogin,
                 fail: (err) => {
                     console.error('로그인 실패:',err); isProcessing=false; restoreButtons();
