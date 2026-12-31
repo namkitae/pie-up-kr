@@ -32,8 +32,8 @@
 - [x] (건너뜀: 2026-12-29 /guide/side-job-terms-before-payment/ 의 약관 문장 · 띄부띄부 환불 조건과 겹침, 2026-12-30) 띄부띄부 환불, 결제 전에 약관에서 꼭 볼 문장 | trust | home-laptop | 띄부띄부 환불 · 띄부띄부 부업, 띄부띄부 | 공식 환불 규정
 - [x] (건너뜀: 기존 /guide/office-worker-n-job-first-month/ · /guide/office-worker-side-job-company-rules/ 와 겹침, 2026-12-30) 파이업 직장인 투잡, 본업 지키면서 하는 주간 3단계 | start | worker-phone | 파이업 직장인 · 파이업 투잡, 파이업 부업 | 활동 지표 중심
 - [x] 릴픽스 창업, 영상 편집을 1인 사업으로 키울 수 있을까? 부업과 다른 4가지 → /guide/reelfix-startup-solo-business/ (2026-12-30)
-- [ ] 파이업 자영업자 부업, 카페 · 미용실 단골에게 제품 알리는 방법 | pieup | skincare | 파이업 자영업자 · 파이업 부업, 파이업 | 강매 금지, 기존 small-business-owner 글과 다른 업종 사례
-- [ ] 띄부띄부 비용, 할부로 시작할 때 따져볼 것 | trust | home-laptop | 띄부띄부 비용 · 띄부띄부 가격, 띄부띄부 부업 | 총비용 · 환불 시 할부
+- [x] (건너뜀: 기존 /guide/small-business-owner-side-job/ 의 미용실 · 카페 매장 손님 안내 · 광고 표기 내용과 겹침, 2027-01-01) 파이업 자영업자 부업, 카페 · 미용실 단골에게 제품 알리는 방법
+- [x] 띄부띄부 비용, 할부로 시작하기 전에 따져볼 5가지와 환불 시 할부 처리 → /guide/ddbu-cost-installment/ (2027-01-01)
 - [ ] 띄부띄부 블로그 부업, AI로 쓴 글 올리기 전 검수 체크리스트 | ddbu | writing-sofa | 띄부띄부 블로그 · 띄부띄부 부업, 띄부띄부 | 사실 확인 · 표현
 - [ ] 파이업 부업 건강보험, 소득이 생기면 피부양자 자격은? | trust | senior-tablet | 파이업 부업 건강보험 · 파이업 부업, 파이업 | 공단 최신 기준
 - [ ] 파이업 부업 사업자등록, 꼭 해야 할까 | trust | home-laptop | 파이업 사업자등록 · 파이업 부업, 파이업 창업 | 국세청 기준
